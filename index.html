@@ -461,7 +461,7 @@ td:not(:first-child) { font-weight: 600; }
           <div class="greet rise" style="animation-delay:.16s" id="greet">
             <div class="photo greet-face" data-slot="councillor" data-label="Councillor Rachel Chernos Lin (City of Toronto)"></div>
             <div class="greet-bubble">
-              <b>Councillor Rachel Chernos Lin · Ward 15</b>
+              <b>Councillor Rachel Chernos Lin</b>
               <p id="greet-text"></p>
               <div class="row" id="greet-row">
                 <button class="btn hot" type="button" id="greet-next">Go on</button>
@@ -473,7 +473,7 @@ td:not(:first-child) { font-weight: 600; }
             <button class="btn hot" type="button" data-go="profile">Start your term</button>
             <button class="btn line light" type="button" data-go="ad">Skip to the ad</button>
           </div>
-          <div class="hero-meta rise" style="animation-delay:.32s"><span>Neighbourhood <b>#55</b></span><span>Ward <b>15 Don Valley West</b></span><span>HSB4U · <b>Patrick Wang</b></span></div>
+          <p class="hero-meta rise" style="animation-delay:.32s"><b>Patrick Wang</b></p>
         </div>
       </div>
       <div class="jump"><button type="button" data-go="profile">Your profile</button><button type="button" data-go="map">The map</button><button type="button" data-go="ad">The ad</button></div>
@@ -640,11 +640,11 @@ td:not(:first-child) { font-weight: 600; }
 
   /* People who react. who: zed (Gen Z), mil (Millennial), parent, owner (shop owner), kid. */
   var PEOPLE = {
-    zed: { name: "Ayesha, 19", role: "Gen Z · student" },
-    mil: { name: "Daniel, 31", role: "Millennial · works from home" },
-    parent: { name: "Farah, 36", role: "Millennial · parent of three" },
+    zed: { name: "Ayesha, 19", role: "Gen Z, student" },
+    mil: { name: "Daniel, 31", role: "Millennial, works from home" },
+    parent: { name: "Farah, 36", role: "Millennial, parent of three" },
     owner: { name: "Mr. Iqbal, 52", role: "Shop owner on Overlea" },
-    kid: { name: "Yusuf, 14", role: "Gen Z · grade 9" }
+    kid: { name: "Yusuf, 14", role: "Gen Z, grade 9" }
   };
 
   /* Each place: real coordinates, facts (with year), one issue, the question, options.
@@ -1128,9 +1128,9 @@ td:not(:first-child) { font-weight: 600; }
     paintMeters($("meters")); paintBudget(false);
     var n = doneCount(), closed = termOver(), left = LOCS.length - n;
     LOCS.forEach(function (Lc) { var done = state.picks[Lc.id] != null; chips[Lc.id].classList.toggle("done", done); chips[Lc.id].disabled = closed && !done; chips[Lc.id].classList.toggle("locked", closed && !done); chips[Lc.id].lastChild.textContent = done ? "Decided" : closed ? "Fund spent" : "Visit"; });
-    if ($("map-eyebrow")) $("map-eyebrow").textContent = "Scene 2 · The neighbourhood · " + n + " of " + LOCS.length + " places decided · " + money(state.funds) + " left";
+    if ($("map-eyebrow")) $("map-eyebrow").textContent = "";
     $("map-title").textContent = n === 0 ? "Five places. One $30M fund." : !closed ? "Where next, councillor?" : (state.funds <= 0 ? "The fund is spent" : "Every place has a decision");
-    $("progress").textContent = !closed ? money(state.funds) + " left in the fund · " + left + " place" + (left === 1 ? "" : "s") + " still to visit" : (state.funds <= 0 ? "The money is gone. The other places will have to wait for the next term." : "Every place has a decision, with " + money(state.funds) + " unspent.");
+    $("progress").textContent = !closed ? money(state.funds) + " left in the fund, " + left + " place" + (left === 1 ? "" : "s") + " still to visit" : (state.funds <= 0 ? "The money is gone. The other places will have to wait for the next term." : "Every place has a decision, with " + money(state.funds) + " unspent.");
     var row = $("endrow"); while (row.firstChild) row.removeChild(row.firstChild);
     if (closed) row.appendChild(btn("btn hot", "End your term", function () { SFX.click(); go("end"); }));
     else if (n > 0) row.appendChild(btn("btn line", "End your term early", function () { SFX.click(); state.forceEnd = true; go("end"); }));
@@ -1237,7 +1237,7 @@ td:not(:first-child) { font-weight: 600; }
     root.appendChild(hb);
 
     var news = el("div", "news rise"); news.style.animationDelay = "0.2s";
-    news.appendChild(el("span", "src", "The East York Observer · Local news"));
+    news.appendChild(el("span", "src", "The East York Observer"));
     news.appendChild(el("h4", "", o.news));
     root.appendChild(news);
 
@@ -1246,7 +1246,7 @@ td:not(:first-child) { font-weight: 600; }
     S.people.forEach(function (v, k) {
       var P = PEOPLE[v[0]];
       var pb = el("button", "person"); pb.type = "button"; pb.hidden = true; pb.setAttribute("aria-label", P.name + ", " + P.role + ": " + v[1]);
-      var bubble = el("span", "bubble"); bubble.hidden = true; bubble.appendChild(el("b", "", P.name + " · " + P.role)); var txt = el("span", ""); bubble.appendChild(txt);
+      var bubble = el("span", "bubble"); bubble.hidden = true; bubble.appendChild(el("b", "", P.name)); var txt = el("span", ""); bubble.appendChild(txt);
       var hint = el("span", "hintb", "Tap to hear " + P.name.split(",")[0]);
       pb.appendChild(bubble); pb.appendChild(hint);
       var fig = el("span", ""); fig.innerHTML = person(v[0], idx * 3 + k); pb.appendChild(fig.firstChild);
@@ -1275,7 +1275,7 @@ td:not(:first-child) { font-weight: 600; }
     streetMap = { card: mapCard, node: inner, Lc: Lc, o: o };
     var row = el("div", "row"); row.hidden = true;
     var over = termOver();
-    row.appendChild(btn("btn main", !over ? "Back to the map · " + money(state.funds) + " left" : "Back to the map", function () { SFX.click(); go("map"); }));
+    row.appendChild(btn("btn main", !over ? "Back to the map (" + money(state.funds) + " left)" : "Back to the map", function () { SFX.click(); go("map"); }));
     if (over) row.appendChild(btn("btn hot", "End your term", function () { SFX.click(); go("end"); }));
     root.appendChild(row);
     streetBrief.row = row;
@@ -1372,7 +1372,7 @@ td:not(:first-child) { font-weight: 600; }
 
     var row = el("div", "row");
     var leftN = MAX_PICKS - doneCount();
-    row.appendChild(btn("btn main", leftN > 0 ? "Back to the map · " + leftN + " decision" + (leftN === 1 ? "" : "s") + " left" : "Back to the map", function () { SFX.click(); go("map"); }));
+    row.appendChild(btn("btn main", leftN > 0 ? "Back to the map" : "Back to the map", function () { SFX.click(); go("map"); }));
     if (leftN === 0) row.appendChild(btn("btn hot", "End your term", function () { SFX.click(); go("end"); }));
     root.appendChild(row);
   }
@@ -1426,7 +1426,7 @@ td:not(:first-child) { font-weight: 600; }
       : "The location is good, but housing and jobs did not improve enough. Young people visit, then rent somewhere else.";
     var hb = el("div", "head-block");
     hb.appendChild(el("h2", "big-h", "Your term in numbers"));
-    hb.appendChild(el("p", "", doneCount() + " decision" + (doneCount() === 1 ? "" : "s") + " · " + money(START_FUNDS - state.funds) + " of the $30M fund spent"));
+    hb.appendChild(el("p", "", doneCount() + " decision" + (doneCount() === 1 ? "" : "s") + ", " + money(START_FUNDS - state.funds) + " of the $30M fund spent"));
     root.appendChild(hb);
     var totals = {};
     var doc = el("div", "doc");
