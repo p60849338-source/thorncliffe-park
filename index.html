@@ -165,21 +165,19 @@ td:not(:first-child) { font-weight: 600; }
 .jump button:hover { color: var(--green-ink); }
 
 /* ---------- profile ---------- */
-.split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); gap: 48px; align-items: start; }
-@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
-.portrait { height: 300px; }
-.profile-name { font-family: var(--head); font-size: 2.2rem; font-weight: 800; color: var(--green-ink); line-height: 1; }
-.flips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
-@media (max-width: 420px) { .flips { grid-template-columns: minmax(0, 1fr); } }
-.flip { position: relative; text-align: left; background: var(--bg-2); border: 1px solid transparent; padding: 14px 14px 12px; min-height: 150px; display: grid; grid-template-rows: auto 1fr auto; gap: 6px; align-content: start; overflow: hidden; }
-.flip:hover { border-color: var(--green); }
-.flip .q { font-weight: 600; font-size: 0.95rem; color: var(--ink); padding-right: 36px; line-height: 1.3; }
-.flip .v { font-family: var(--head); font-weight: 800; font-size: 2.4rem; line-height: 1; color: var(--green); opacity: 0; transform: translateY(8px); align-self: end; }
-.flip .n { font-size: 0.82rem; color: var(--ink-2); opacity: 0; transform: translateY(8px); }
-.flip .hint { position: absolute; top: 10px; right: 12px; font-family: var(--head); font-size: 0.85rem; font-weight: 700; color: var(--orange); }
-.flip.open { background: #fff; border-color: var(--green); }
-.flip.open .v, .flip.open .n { opacity: 1; transform: none; }
-.flip.open .hint { display: none; }
+.prof-top { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: start; }
+@media (max-width: 700px) { .prof-top { grid-template-columns: minmax(0, 1fr); } }
+.portrait { width: 240px; height: 300px; max-width: 100%; }
+.prof-copy { display: flex; flex-direction: column; gap: 14px; max-width: 68ch; }
+.prof-copy .lede { font-size: 1.2rem; color: var(--ink); }
+.sec-h { font-size: 1.5rem; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 14px; }
+.stat { background: #fff; border: 1px solid var(--rule); border-top: 4px solid var(--green); padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.stat b { font-family: var(--head); font-weight: 800; font-size: 2.4rem; line-height: 1; color: var(--green-deep); letter-spacing: -0.03em; }
+.stat span { font-weight: 600; }
+.stat small { font-size: 0.85rem; color: var(--ink-2); }
+.prof-cmp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
+@media (max-width: 860px) { .prof-cmp { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- map ---------- */
 .meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 10px; }
@@ -428,6 +426,7 @@ td:not(:first-child) { font-weight: 600; }
 .chartbox .key { font-size: 0.8rem; }
 .chartgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 16px 40px; }
 #profile-charts .chartgrid { grid-template-columns: minmax(0, 1fr); }
+#profile-charts .chart { max-width: none; }
 .chart .bar:hover rect { opacity: 0.8; }
 .key { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.82rem; color: var(--ink-2); }
 .key span { display: inline-flex; align-items: center; gap: 6px; }
@@ -481,42 +480,39 @@ td:not(:first-child) { font-weight: 600; }
 
     <!-- 2. Profile -->
     <section class="scene" id="s-profile" aria-label="Your profile" hidden>
-      <div class="head-block">
-        <h2 class="big-h">Councillor, Ward 15<br>Don Valley West</h2>
-      </div>
-      <div class="split">
-        <div class="card">
-          <div class="photo portrait" data-slot="councillor" data-label="Councillor Rachel Chernos Lin, official portrait (City of Toronto)"></div>
-          <p class="profile-name">Rachel Chernos Lin</p>
-          <p>In this game you sit in the councillor's chair. In real life the seat belongs to Rachel Chernos Lin.</p>
+      <div class="prof-top">
+        <div class="photo portrait" data-slot="councillor" data-label="Councillor Rachel Chernos Lin, official portrait (City of Toronto)"></div>
+        <div class="prof-copy">
+          <h2 class="big-h">Rachel Chernos Lin</h2>
+          <p class="lede">Councillor for Ward 15, Don Valley West. In this game you sit in her chair.</p>
           <ul>
-            <li>Former Toronto District School Board trustee (2018–2024) and board chair (2022–2024)</li>
+            <li>Toronto District School Board trustee from 2018 to 2024, and chair of the board from 2022</li>
             <li>Won the Ward 15 by-election in November 2024</li>
             <li>Re-elected on October 29, 2026, with 23,434 votes</li>
-            <li>2024 platform: traffic calming and safer streets, stronger tenant protections, parks and recreation, community safety zones, and "holding Metrolinx accountable" during Ontario Line construction</li>
           </ul>
-        </div>
-        <div class="card">
-          <h3 style="font-size:1.6rem;color:var(--green-ink)">What you are walking into</h3>
-          <div class="flips">
-            <button class="flip" type="button"><span class="hint">Tap</span><span class="q">How many people live in Thorncliffe Park?</span><span class="v">21,108</span><span class="n">2016 Census. Up 9.8% since 2011, and 6,787 people per km².</span></button>
-            <button class="flip" type="button"><span class="hint">Tap</span><span class="q">How old is the typical resident?</span><span class="v">32.2</span><span class="n">Median age, 2016. Toronto's was 39.3.</span></button>
-            <button class="flip" type="button"><span class="hint">Tap</span><span class="q">How many are children under 15?</span><span class="v">27%</span><span class="n">Toronto, 2016: 15%. Thorncliffe Park is young.</span></button>
-            <button class="flip" type="button"><span class="hint">Tap</span><span class="q">How many households rent?</span><span class="v">89%</span><span class="n">Toronto, 2021: 48%.</span></button>
-          </div>
-          <h3 style="font-size:1.3rem;margin-top:8px">Your ward against the city, 2021</h3>
-          <div class="tablewrap"><table>
-            <tr><th>Measure</th><th>Ward 15</th><th>Toronto</th></tr>
-            <tr><td>Median household income</td><td>$102,000</td><td>$84,000</td></tr>
-            <tr><td>Bachelor's degree or higher</td><td>55.2%</td><td>41.1%</td></tr>
-            <tr><td>Renters</td><td>48.0%</td><td>48%</td></tr>
-            <tr><td>Immigrants</td><td>41.0%</td><td>46.6%</td></tr>
-            <tr><td>Low-income rate</td><td>12.6%</td><td>13.2%</td></tr>
-          </table></div>
-          <div id="profile-charts" style="display:flex;flex-direction:column;gap:12px"></div>
-          <div class="row"><button class="btn main" type="button" data-go="map">Open the map</button></div>
+          <p><b>Her 2024 platform:</b> traffic calming and safer streets, stronger tenant protections, parks and recreation, community safety zones, and holding Metrolinx accountable during Ontario Line construction.</p>
         </div>
       </div>
+      <h3 class="sec-h">What you are walking into</h3>
+      <div class="stats">
+        <div class="stat"><b>21,108</b><span>people live in Thorncliffe Park</span><small>2016 Census, up 9.8% since 2011</small></div>
+        <div class="stat"><b>32.2</b><span>median age</span><small>Toronto: 39.3</small></div>
+        <div class="stat"><b>27%</b><span>are children under 15</span><small>Toronto: 15%</small></div>
+        <div class="stat"><b>89%</b><span>of households rent</span><small>Toronto: 48%</small></div>
+      </div>
+      <h3 class="sec-h">Your ward against the city, 2021</h3>
+      <div class="prof-cmp">
+        <div class="tablewrap"><table>
+          <tr><th>Measure</th><th>Ward 15</th><th>Toronto</th></tr>
+          <tr><td>Median household income</td><td>$102,000</td><td>$84,000</td></tr>
+          <tr><td>Bachelor's degree or higher</td><td>55.2%</td><td>41.1%</td></tr>
+          <tr><td>Renters</td><td>48.0%</td><td>48%</td></tr>
+          <tr><td>Immigrants</td><td>41.0%</td><td>46.6%</td></tr>
+          <tr><td>Low-income rate</td><td>12.6%</td><td>13.2%</td></tr>
+        </table></div>
+        <div id="profile-charts" style="display:flex;flex-direction:column;gap:12px"></div>
+      </div>
+      <div class="row"><button class="btn main" type="button" data-go="map">Open the map</button></div>
     </section>
 
     <!-- 3. Map -->
