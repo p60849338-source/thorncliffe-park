@@ -980,8 +980,9 @@ td:not(:first-child) { font-weight: 600; }
     s += '<circle cx="27" cy="25" r="1.4" fill="#1b1b1b"/><circle cx="37" cy="25" r="1.4" fill="#1b1b1b"/><path d="M28 31 Q32 34 36 31" fill="none" stroke="#1b1b1b" stroke-width="1.4" stroke-linecap="round"/>';
     return s + "</svg>";
   }
-  var typeTimers = [];
-  function typeInto(span, text, done) {
+  var typeTimers = { all: [] };
+  function typeInto(span, text, done, group) {
+    group = group || "all";
     text = ov(text);
     if (text === "") { span.textContent = ""; if (done) done(); return; }
     if (reduce) { span.textContent = text; if (done) done(); return; }
@@ -994,9 +995,13 @@ td:not(:first-child) { font-weight: 600; }
       if (i % 6 === 0) SFX.blip();
       if (i >= text.length) { clearInterval(t); span.textContent = text; cur.remove(); if (done) done(); }
     }, 22);
-    typeTimers.push(t);
+    (typeTimers[group] = typeTimers[group] || []).push(t);
   }
-  function clearTyping() { typeTimers.forEach(clearInterval); typeTimers = []; Array.prototype.forEach.call(document.querySelectorAll(".cur"), function (c) { c.remove(); }); }
+  function clearTyping(group) {
+    var groups = group ? [group] : Object.keys(typeTimers);
+    groups.forEach(function (g) { (typeTimers[g] || []).forEach(clearInterval); typeTimers[g] = []; });
+    if (!group) Array.prototype.forEach.call(document.querySelectorAll(".cur"), function (c) { c.remove(); });
+  }
 
   /* ============ SCENE CHANGES ============ */
   var SCENE_NAMES = { intro: "", profile: "Your profile", map: "The neighbourhood", place: "", decision: "Decision", street: "On the street", result: "The map and the meters", end: "End of term", ad: "The campaign", sources: "Field guide" };
@@ -1278,12 +1283,13 @@ td:not(:first-child) { font-weight: 600; }
   }
   function streetSpeak(k, replay) {
     var p = streetPeople[k]; if (!p) return;
-    clearTyping();
+    clearTyping("people");
+    streetPeople.forEach(function (q) { Array.prototype.forEach.call(q.bubble.querySelectorAll(".cur"), function (c) { c.remove(); }); });
     streetPeople.forEach(function (q, j) { if (j !== k) { q.bubble.hidden = true; q.hint.hidden = false; } });
     p.hint.hidden = true;
     p.bubble.hidden = false; p.bubble.classList.remove("bubble"); void p.bubble.offsetWidth; p.bubble.classList.add("bubble");
     SFX.reveal();
-    typeInto(p.txt, p.text, null);
+    typeInto(p.txt, p.text, null, "people");
   }
   function streetEnter() {
     streetPeople.forEach(function (p, k) {
@@ -1295,25 +1301,28 @@ td:not(:first-child) { font-weight: 600; }
   function briefIn() {
     var B = streetBrief; if (!B) return;
     B.box.hidden = false; B.box.classList.add("rise"); SFX.coin();
+    showStreetTail();
     var i = 0;
     function next() {
-      if (i >= B.items.length) {
-        if (streetMap && window.L) {
-          var sm = streetMap; sm.card.hidden = false; sm.card.classList.add("rise");
-          var m = makeMap(sm.node, { zoomControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false, keyboard: false });
-          var d = sm.o.show ? DRAW[sm.o.show] : null;
-          m.setView(d ? d.at : sm.Lc.ll, sm.o.show === "bike" ? 15 : 17);
-          L.marker(sm.Lc.ll, { icon: pinIcon(LOCS.indexOf(sm.Lc) + 1, sm.Lc.name, true), interactive: false, zIndexOffset: 1000 }).addTo(m);
-          setTimeout(function () { m.invalidateSize(); drawOverlays(m, sm.o.show || null, true); if (sm.o.show === "bike") m.fitBounds(DRAW.bike.items, { padding: [20, 20] }); }, 80);
-          streetMap = null;
-        }
-        B.row.hidden = false; B.row.classList.add("rise"); try { B.row.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" }); } catch (e) {} return;
-      }
+      if (i >= B.items.length) return;
       var span = B.items[i]; var line = B.lines[i]; i++;
       if (/killed|died|deaths?/.test(line)) SFX.down();
-      typeInto(span, line, function () { setTimeout(next, 250); });
+      typeInto(span, line, function () { setTimeout(next, 250); }, "brief");
     }
     setTimeout(next, reduce ? 0 : 400);
+  }
+  function showStreetTail() {
+    var B = streetBrief; if (!B) return;
+    if (streetMap && window.L) {
+      var sm = streetMap; sm.card.hidden = false; sm.card.classList.add("rise");
+      var m = makeMap(sm.node, { zoomControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false, keyboard: false });
+      var d = sm.o.show ? DRAW[sm.o.show] : null;
+      m.setView(d ? d.at : sm.Lc.ll, sm.o.show === "bike" ? 15 : 17);
+      L.marker(sm.Lc.ll, { icon: pinIcon(LOCS.indexOf(sm.Lc) + 1, sm.Lc.name, true), interactive: false, zIndexOffset: 1000 }).addTo(m);
+      setTimeout(function () { m.invalidateSize(); drawOverlays(m, sm.o.show || null, true); if (sm.o.show === "bike") m.fitBounds(DRAW.bike.items, { padding: [20, 20] }); }, 80);
+      streetMap = null;
+    }
+    B.row.hidden = false; B.row.classList.add("rise");
   }
   function animateStreet() {
     paintBudget(true);
