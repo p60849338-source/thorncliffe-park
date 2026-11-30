@@ -244,8 +244,8 @@ td:not(:first-child) { font-weight: 600; }
 .place-head .eyebrow { color: #fff; }
 .place-head h2 { font-size: clamp(2rem, 5vw, 3.4rem); color: #fff; }
 .place-head .where { color: #C9DDD0; font-size: 1rem; }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px 32px; }
-.fact { background: transparent; border: 0; border-top: 1px solid var(--rule); padding: 14px 0 0; display: flex; flex-direction: column; gap: 6px; min-height: 0; position: relative; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; }
+.fact { background: #fff; border: 1px solid var(--rule); border-top: 4px solid var(--green); padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; min-height: 0; position: relative; }
 .fact .big { font-family: var(--head); font-weight: 800; font-size: 2.4rem; line-height: 0.98; color: var(--green-deep); letter-spacing: -0.03em; }
 .fact .txt { font-size: 0.95rem; }
 .fact .cmp { font-size: 0.84rem; color: var(--ink-2); }
@@ -513,7 +513,6 @@ td:not(:first-child) { font-weight: 600; }
             <tr><td>Immigrants</td><td>41.0%</td><td>46.6%</td></tr>
             <tr><td>Low-income rate</td><td>12.6%</td><td>13.2%</td></tr>
           </table></div>
-          <p class="caption">The ward looks comfortable on average. Thorncliffe Park, inside it, had a median household income of about $55,000 in 2015 and a low-income rate near 37%. That gap is your job.</p>
           <div id="profile-charts" style="display:flex;flex-direction:column;gap:12px"></div>
           <div class="row"><button class="btn main" type="button" data-go="map">Open the map</button></div>
         </div>
