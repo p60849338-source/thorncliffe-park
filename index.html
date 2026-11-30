@@ -23,9 +23,9 @@
   --line: #1D1A3B;
   --rule: #B9B6A5;
   --red: #8E2A2A;
-  --chart-a: #4A4AB8;
-  --chart-b: #E0702A;
-  --chart-c: #2A9D8F;
+  --chart-a: #3B3BD6;
+  --chart-b: #F26A1B;
+  --chart-c: #17A589;
   --mono: "Space Mono", "Courier New", monospace;
   --body: "DM Sans", Helvetica, Arial, sans-serif;
   color-scheme: light;
@@ -366,10 +366,10 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 
 /* ---------- charts ---------- */
 .chart { width: 100%; max-width: 100%; height: auto; display: block; font-family: var(--mono); }
-.chart text { fill: var(--ink); font-size: 11px; }
+.chart text { fill: var(--ink); font-size: 11.5px; }
 .chart .ax { fill: var(--ink-2); font-size: 10px; }
-.chart .grid { stroke: var(--rule); stroke-width: 1; }
-.chart .val { font-weight: 700; font-size: 11px; }
+.chart .grid { stroke: var(--ink); stroke-opacity: 0.18; stroke-width: 1; }
+.chart .val { font-weight: 700; font-size: 11.5px; }
 .chart .mid { fill: var(--ink-2); font-size: 10px; text-anchor: middle; }
 .chart rect { shape-rendering: crispEdges; }
 .chart .a { fill: var(--chart-a); }
@@ -416,12 +416,12 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
           <svg class="arrow" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 10 C 30 60, 70 70, 108 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M92 36 L110 44 L96 58" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <p class="hero-meta"><b>Patrick Wang</b></p>
         </div>
-        <div class="photo" data-slot="hero" data-label="Thorncliffe Park from the air, 2023 (Canmenwalker, CC BY 4.0)"></div>
+        <div class="photo" data-slot="hero" data-label="Thorncliffe Park from the air, 2023"></div>
       </div>
       <div class="hero">
-        <div class="photo" data-slot="place-towers" data-label="The Leaside Towers, Thorncliffe Park Drive (SAF1999, CC BY-SA 4.0)"></div>
+        <div class="photo" data-slot="place-towers" data-label="The Leaside Towers, Thorncliffe Park Drive"></div>
         <div class="greet" id="greet">
-          <div class="photo greet-face" data-slot="councillor" data-label="Councillor Rachel Chernos Lin (City of Toronto)"></div>
+          <div class="photo greet-face" data-slot="councillor" data-label="Councillor Rachel Chernos Lin"></div>
           <div class="greet-bubble">
             <b>Councillor Rachel Chernos Lin</b>
             <p id="greet-text"></p>
@@ -442,7 +442,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     <!-- 2. Profile -->
     <section class="scene" id="s-profile" aria-label="Your profile" hidden>
       <div class="prof-top">
-        <div class="photo portrait" data-slot="councillor" data-label="Councillor Rachel Chernos Lin, official portrait (City of Toronto)"></div>
+        <div class="photo portrait" data-slot="councillor" data-label="Councillor Rachel Chernos Lin, official portrait"></div>
         <div class="prof-copy">
           <h2 class="big-h">Rachel Chernos Lin</h2>
           <p class="lede">Councillor for Ward 15, Don Valley West. In this game you sit in her chair.</p>
@@ -510,7 +510,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
       <div class="desk"><div class="poster" id="poster"><span class="pin pin-tl"></span><span class="pin pin-tr"></span><span class="pin pin-bl"></span><span class="pin pin-br"></span>
       <div class="ad">
         <div class="ad-top">
-          <div class="photo" data-slot="ad-hero" data-label="Downtown Toronto at sunrise from the Leaside Bridge (Sutherland, 2023)"></div>
+          <div class="photo" data-slot="ad-hero" data-label="Downtown Toronto at sunrise from the Leaside Bridge"></div>
           <div class="ad-inner ad-title">
             <h2><span>Move to</span><em>Thorncliffe Park</em></h2>
             <p>Young, walkable, multilingual, and about to get a subway station. Your next apartment, or your next storefront.</p>
@@ -526,9 +526,9 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
         </div></div>
         <div class="ad-main"><div class="ad-inner">
           <div class="ad-photos">
-            <div class="photo" data-slot="ad-1" data-label="Overlea Boulevard, 2023 (Canmenwalker, CC BY 4.0)"></div>
-            <div class="photo" data-slot="ad-2" data-label="R.V. Burgess Park, 2023 (Canmenwalker, CC BY 4.0)"></div>
-            <div class="photo" data-slot="ad-3" data-label="Thorncliffe Park Community Garden, 2019 (Iqbal, CC BY-SA 4.0)"></div>
+            <div class="photo" data-slot="ad-1" data-label="Overlea Boulevard, 2023"></div>
+            <div class="photo" data-slot="ad-2" data-label="R.V. Burgess Park, 2023"></div>
+            <div class="photo" data-slot="ad-3" data-label="Thorncliffe Park Community Garden, 2019"></div>
           </div>
           <div class="ad-cols">
             <div>
@@ -609,7 +609,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
   /* Each place: real coordinates, facts (with year), one issue, the question, options.
      fx = meter changes (game model). rec = which recommendation this funds. map = what appears on the map. */
   var ALL_LOCS = [
-    { id: "hall", name: "City Hall", ll: [43.6536, -79.3840], zoom: 16, where: "100 Queen St. W., downtown, 7 km southwest", short: "Budget season at council", photoLabel: "Toronto City Hall and Nathan Phillips Square, 2026 (Carr, CC BY-SA 4.0)",
+    { id: "hall", name: "City Hall", ll: [43.6536, -79.3840], zoom: 16, where: "100 Queen St. W., downtown, 7 km southwest", short: "Budget season at council", photoLabel: "Toronto City Hall and Nathan Phillips Square, 2026",
       facts: [
         { big: "$380M", txt: "spent by Toronto on hosting 2026 World Cup matches", cmp: "From Patrick's media analysis", yr: "2026" },
         { big: "$102,000", txt: "median household income in Ward 15", cmp: "Thorncliffe Park: $55,246 (2015)", yr: "2021" },
@@ -621,9 +621,9 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
         { label: "Demand a fair share for high-need neighbourhoods", cost: 0, funds: 3, fx: { c: 1 }, out: "Council moves money your way. You gain 3 funding points to spend back home.", news: "Thorncliffe Park councillor wins extra funding for high-need neighbourhoods", voices: [["zed", "Finally someone said out loud that the ward average is not my street."], ["owner", "Good. Now I want to see where it goes."]] },
         { label: "Back the big-event spending and hope it trickles down", cost: 0, funds: 0, fx: { c: -1 }, out: "The city gets its headlines. Thorncliffe Park gets nothing new, and residents notice.", news: "Council approves World Cup spending; East York neighbourhoods ask what they get", voices: [["zed", "Cool, a fan zone downtown. My rent is still due on the first."], ["mil", "I watched the match on my phone. At work."]] }
       ] },
-    { id: "towers", name: "The towers", ll: [43.7030, -79.3402], zoom: 17, where: "Thorncliffe Park Drive, east side of the loop", short: "Families doubling up", photoLabel: "The Leaside Towers, Thorncliffe Park Drive (SAF1999, CC BY-SA 4.0)",
+    { id: "towers", name: "The towers", ll: [43.7030, -79.3402], zoom: 17, where: "Thorncliffe Park Drive, east side of the loop", short: "Families doubling up", photoLabel: "The Leaside Towers, Thorncliffe Park Drive",
       facts: [
-        { big: "400", txt: "tenants at 47 Thorncliffe Park Dr. signed a petition against an above-guideline rent increase", cmp: "El Murr, 2026. 89% of households here rent; Toronto: 48%.", yr: "2026" },
+        { big: "400", txt: "tenants at 47 Thorncliffe Park Dr. signed a petition against an above-guideline rent increase", cmp: "89% of households here rent; Toronto: 48%", yr: "2026" },
         { big: "94%", txt: "of homes are in buildings of 5 or more storeys", cmp: "2.92 people per household; Toronto 2.42", yr: "2016" },
         { big: "35%", txt: "of homes are overcrowded", cmp: "Toronto: 14%", yr: "2016" }
       ],
@@ -634,7 +634,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
         { label: "Give landlords grants to renovate existing units", cost: 2, fx: { h: 1 }, show: "reno", map: "Two towers on the loop get an upgrade marker.", out: "Units get nicer but not bigger. A family of five is still in two bedrooms.", news: "Landlords collect renovation grants; tenants say apartments are nicer, not bigger", voices: [["parent", "New kitchen, same bunk beds."], ["mil", "The lobby looks great. Is that it?"]] },
         { label: "Leave housing to the market", cost: 0, fx: { h: -1 }, out: "Nothing changes. With 35% of homes already overcrowded, more families double up.", news: "No new housing plan for Thorncliffe Park as waiting lists grow", voices: [["parent", "So we keep sharing. Got it."], ["zed", "I'm looking at Scarborough listings tonight."]] }
       ] },
-    { id: "rent", name: "47 Thorncliffe Park Dr.", ll: [43.70076, -79.34276], zoom: 17, where: "South side of the loop", short: "400 tenants, one petition", photoLabel: "47 Thorncliffe Park Dr. (Google Street View)",
+    { id: "rent", name: "47 Thorncliffe Park Dr.", ll: [43.70076, -79.34276], zoom: 17, where: "South side of the loop", short: "400 tenants, one petition", photoLabel: "47 Thorncliffe Park Dr.",
       facts: [
         { big: "89%", txt: "of households here rent", cmp: "Toronto: 48% (2021)", yr: "2016" },
         { big: "400", txt: "tenants in this building signed a petition against an above-guideline rent increase", cmp: "El Murr, 2026", yr: "2026" },
@@ -647,11 +647,11 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
         { label: "Fund a one-time rent relief cheque", cost: 2, fx: { h: 1 }, paint: "amber", map: "The marker on No. 47 turns amber, for now.", out: "It helps this year. Next year's increase starts the same fight again.", news: "One-time rent relief approved for 47 Thorncliffe Park Dr. tenants", voices: [["mil", "Thanks for the cheque. See you at the next hearing."], ["parent", "It covers two months. Then what?"]] },
         { label: "Stay out of it", cost: 0, fx: { h: -1, c: -1 }, out: "The increase goes ahead. Some long-time families move away, and trust in the councillor's office drops.", news: "Rent increase goes ahead at 47 Thorncliffe Park Dr.; families begin to leave", voices: [["parent", "My neighbours of ten years just left."], ["zed", "Why would I bother voting next time?"]] }
       ] },
-    { id: "station", name: "Ontario Line station site", ll: [43.7073, -79.3438], zoom: 17, where: "Overlea Boulevard at Thorncliffe Park Drive (east)", short: "Who the station is for", photoLabel: "Ontario Line construction in the Don Valley, October 2026 (Payne, CC BY-SA 4.0)",
+    { id: "station", name: "Ontario Line station site", ll: [43.7073, -79.3438], zoom: 17, where: "Overlea Boulevard at Thorncliffe Park Drive (east)", short: "Who the station is for", photoLabel: "Ontario Line construction in the Don Valley, October 2026",
       facts: [
         { big: "45.3%", txt: "of residents commute by public transit", cmp: "Toronto: 26% (2021). Today it means a bus to Line 2.", yr: "2016" },
         { big: "67", txt: "Transit Score, before the station opens", cmp: "Walk Score 83, Bike Score 62", yr: "Now" },
-        { big: "28 Overlea", txt: "tenants of this building were told to leave for Ontario Line work, and local shops did not qualify for the construction support fund because the area has no BIA", cmp: "Pasieka, 2024. Metrolinx gives no opening date for the station.", yr: "2024" }
+        { big: "28 Overlea", txt: "tenants of this building were told to leave for Ontario Line work, and local shops did not qualify for the construction support fund because the area has no BIA", cmp: "Metrolinx gives no opening date for the station", yr: "2024" }
       ],
       issue: { title: "A station changes who can afford to stay", body: "A subway stop is good news for a neighbourhood where almost half of people ride transit. It also makes the land around it valuable: businesses have already been expropriated for the line and its storage yard, and residents worry rising prices will push them out." },
       ask: "Developers want the land around the station. What are your terms?",
@@ -660,7 +660,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
         { label: "Approve new towers with no conditions", cost: 0, fx: { g: 1, h: -1, c: -2 }, show: "bigtowers", map: "Grey condo towers go up north of the station.", out: "The area develops fast. Rents climb, and the businesses that were there before do not come back.", news: "Three condo towers approved at Overlea; no affordable units required", voices: [["mil", "Nice condos. Who are they for?"], ["owner", "A subway stop I can't afford to run a shop near."]] },
         { label: "Pause development around the station", cost: 1, fx: { c: 1, g: -1 }, out: "Nobody is pushed out, but the station opens beside empty lots.", news: "Development frozen around station site pending community plan", voices: [["parent", "At least nobody got evicted. It's still a parking lot, though."], ["zed", "A subway to nowhere, for now."]] }
       ] },
-    { id: "centre", name: "East York Town Centre", ll: [43.70566, -79.34613], zoom: 17, where: "45 Overlea Boulevard", short: "Degrees that go unused", photoLabel: "East York Town Centre, 2017 (Magnolia677, CC BY-SA 4.0)",
+    { id: "centre", name: "East York Town Centre", ll: [43.70566, -79.34613], zoom: 17, where: "45 Overlea Boulevard", short: "Degrees that go unused", photoLabel: "East York Town Centre, 2017",
       facts: [
         { big: "41.1%", txt: "of residents hold a bachelor's degree or higher", cmp: "Toronto: 44.1%", yr: "2016" },
         { big: "12.7%", txt: "unemployment", cmp: "Toronto: 8.2%", yr: "2016" },
@@ -673,7 +673,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
         { label: "Hold a one-day job fair", cost: 1, fx: { j: 1 }, out: "A few people get interviews. The credential problem is untouched.", news: "Hundreds line up at one-day Thorncliffe job fair", voices: [["zed", "Got a lanyard and a free pen."], ["mil", "Two interviews for warehouse shifts. Not what my degree is in."]] },
         { label: "Do nothing", cost: 0, fx: { j: -1 }, out: "Talent keeps going to waste, and young graduates look for work elsewhere.", news: "Youth unemployment in Thorncliffe Park still far above city average", voices: [["zed", "Graduated in June. Still driving for an app."], ["mil", "My friends all moved for work. I'm next."]] }
       ] },
-    { id: "school", name: "School and community hub", ll: [43.70494, -79.34432], zoom: 17, where: "80 Thorncliffe Park Drive, inside the loop", short: "Nowhere to go after 6 p.m.", photoLabel: "Fraser Mustard Early Learning Academy, 2023 (Canmenwalker, CC BY 4.0)",
+    { id: "school", name: "School and community hub", ll: [43.70494, -79.34432], zoom: 17, where: "80 Thorncliffe Park Drive, inside the loop", short: "Nowhere to go after 6 p.m.", photoLabel: "Fraser Mustard Early Learning Academy, 2023",
       facts: [
         { big: "27%", txt: "of residents are children under 15", cmp: "Toronto: 15%", yr: "2016" },
         { big: "59", txt: "dependents per 100 working-age people, mostly children", cmp: "Toronto: about 45 (2021)", yr: "2016" },
@@ -686,7 +686,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
         { label: "Extend library hours", cost: 1, fx: { c: 1 }, out: "A small win. The library is full by 4 p.m.", news: "Thorncliffe library adds evening hours", voices: [["kid", "Got there at 4:05. No seats."], ["zed", "Better than nothing, I guess."]] },
         { label: "Do nothing", cost: 0, fx: { c: -1 }, out: "Teenagers study in stairwells and food courts. Young adults commute downtown just to find a desk.", news: "Students say they have nowhere to study after school in Thorncliffe Park", voices: [["kid", "Stairwell study group, round two."], ["mil", "Paying for a downtown desk I can't afford."]] }
       ] },
-    { id: "ravine", name: "Ravine and streets", ll: [43.7030, -79.3492], zoom: 16, where: "Leaside Park, the Don Valley trails and Overlea Boulevard", short: "Easy to walk, hard to bike", photoLabel: "The Don Valley and Crothers Woods from the Leaside Bridge (Atrian, public domain)",
+    { id: "ravine", name: "Ravine and streets", ll: [43.7030, -79.3492], zoom: 16, where: "Leaside Park, the Don Valley trails and Overlea Boulevard", short: "Easy to walk, hard to bike", photoLabel: "The Don Valley and Crothers Woods from the Leaside Bridge",
       facts: [
         { big: "83", txt: "Walk Score", cmp: "Transit Score 67, Bike Score 62", yr: "Now" },
         { big: "2", txt: "hospitals nearby: Michael Garron and Sunnybrook", cmp: "Plus four schools from kindergarten to grade 12", yr: "Now" },
@@ -765,7 +765,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     "rent:2": { people: [["parent", "Our rent went up $280 a month. We left in September."], ["zed", "Three families on my floor moved to Scarborough."], ["owner", "Empty units for a while, then new people paying more."]],
       lin: ["The increase proceeds. In this scenario about 90 of the 400 households move out within 18 months.", "For every family that leaves, two children change schools mid-year."] },
     "station:0": { people: [["owner", "I reopened across the street from where they expropriated me."], ["zed", "I got a storefront for my bakery. Rent I can actually pay."], ["mil", "The station opens onto a plaza that feels like here, not like a mall."]],
-      lin: ["Rent caps on about 30 ground-floor units around the station. In this scenario 25 local businesses return or open, roughly 120 jobs.", "Businesses like the tenants of 28 Overlea (Pasieka, 2024) get a path back."] },
+      lin: ["Rent caps on about 30 ground-floor units around the station. In this scenario 25 local businesses return or open, roughly 120 jobs.", "Businesses like the tenants of 28 Overlea get a path back."] },
     "station:1": { people: [["mil", "The condos are nice. Nobody from here can buy one."], ["owner", "My rent tripled when the lease came up. Closed after 19 years."], ["zed", "The station is great. I ride it in from the suburb I had to move to."]],
       lin: ["Three towers, about 1,500 condo units, none affordable. In this scenario 40 local businesses close within five years and nearby rents rise 25%.", "The transit score climbs. The people it was built for are gone."] },
     "station:2": { people: [["parent", "Nobody got pushed out. Nothing got built either."], ["zed", "The station opens next to a fence."], ["owner", "I'm still waiting to hear whether I can come back."]],
@@ -1224,7 +1224,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     root.appendChild(street);
 
     var brief = el("div", "briefing"); brief.hidden = true;
-    var ph = el("div", "photo"); ph.setAttribute("data-slot", "councillor"); ph.setAttribute("data-label", "Councillor Rachel Chernos Lin (City of Toronto)"); brief.appendChild(ph);
+    var ph = el("div", "photo"); ph.setAttribute("data-slot", "councillor"); ph.setAttribute("data-label", "Councillor Rachel Chernos Lin"); brief.appendChild(ph);
     var body = el("div", "");
     body.appendChild(el("h3", "", "What this could mean, in real terms"));
     var ul = el("ul", "");
@@ -1486,7 +1486,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     box.appendChild(el("h4", "", cfg.title));
     var cls = ["a", "b", "c"];
     if (cfg.series.length > 1) { var key = el("div", "key"); cfg.series.forEach(function (nm, i) { var k = el("span", ""); var sw = el("i", ""); sw.style.background = "var(--chart-" + cls[i] + ")"; k.appendChild(sw); k.appendChild(document.createTextNode(nm)); key.appendChild(k); }); box.appendChild(key); }
-    var n = cfg.series.length, bh = 12, gap = 2, rowH = n * (bh + gap) + 20, left = 170, W = 520, bw = W - left - 80, top = 6;
+    var n = cfg.series.length, bh = 14, gap = 3, rowH = n * (bh + gap) + 20, left = 170, W = 520, bw = W - left - 80, top = 6;
     var H = top + cfg.rows.length * rowH + 4;
     var svg = svgEl("svg", { class: "chart", viewBox: "0 0 " + W + " " + H, role: "img" });
     var desc = cfg.title + ". " + cfg.rows.map(function (r) { return r[0] + ": " + r.slice(1).map(function (v, i) { return cfg.series[i] + " " + fmt(v, cfg.unit); }).join(", "); }).join(". ");
