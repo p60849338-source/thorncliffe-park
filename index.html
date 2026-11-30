@@ -1556,7 +1556,8 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
   var EDIT_KEY = "thorncliffe-edits";
   var fileEdits = {}, localEdits = {};
   try { localEdits = JSON.parse(localStorage.getItem(EDIT_KEY) || "{}") || {}; } catch (e) { localEdits = {}; }
-  function ov(t) { if (typeof t !== "string") return t; if (localEdits && Object.prototype.hasOwnProperty.call(localEdits, t)) return localEdits[t]; if (fileEdits && Object.prototype.hasOwnProperty.call(fileEdits, t)) return fileEdits[t]; return t; }
+  (function () { var bad = false; for (var k in localEdits) { if (k.length > 400 || /\n/.test(k)) { delete localEdits[k]; bad = true; } } if (bad) { try { localStorage.setItem(EDIT_KEY, JSON.stringify(localEdits)); } catch (e) {} } })();
+  function ov(t) { if (typeof t !== "string" || t.length > 400) return t; if (localEdits && Object.prototype.hasOwnProperty.call(localEdits, t)) return localEdits[t]; if (fileEdits && Object.prototype.hasOwnProperty.call(fileEdits, t)) return fileEdits[t]; return t; }
   function saveEdits() { try { localStorage.setItem(EDIT_KEY, JSON.stringify(localEdits)); } catch (e) {} var n = Object.keys(localEdits).length; var c = $("editcount"); if (c) c.textContent = n + (n === 1 ? " edit" : " edits") + " in this browser"; }
   var SKIP = { SCRIPT: 1, STYLE: 1, BUTTON: 1, A: 1, svg: 1, path: 1, text: 1, tspan: 1, title: 1, CODE: 1, INPUT: 1 };
   function markStatic() {
@@ -1585,7 +1586,9 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
   }
   document.addEventListener("input", function (e) {
     var n = e.target; if (!(n instanceof Element) || !n.hasAttribute("data-o") || !editing) return;
+    if (n.children.length && !n.querySelector(".cur")) return;
     var o = n.getAttribute("data-o"), t = n.textContent;
+    if (o.length > 400) return;
     if (t === o) delete localEdits[o]; else localEdits[o] = t;
     if (t === "") n.setAttribute("data-empty", ""); else n.removeAttribute("data-empty");
     n.classList.toggle("edited", localEdits.hasOwnProperty(o));
