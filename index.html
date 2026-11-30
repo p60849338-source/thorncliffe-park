@@ -23,9 +23,9 @@
   --line: #1D1A3B;
   --rule: #B9B6A5;
   --red: #8E2A2A;
-  --chart-a: #1D1A3B;
-  --chart-b: #8F8C9E;
-  --chart-c: #C9C5B2;
+  --chart-a: #4A4AB8;
+  --chart-b: #E0702A;
+  --chart-c: #2A9D8F;
   --mono: "Space Mono", "Courier New", monospace;
   --body: "DM Sans", Helvetica, Arial, sans-serif;
   color-scheme: light;
@@ -178,9 +178,9 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 .meter .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .meter .top b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .track { height: 10px; border: 2px solid var(--ink); background: transparent; overflow: hidden; }
-.fill { height: 100%; background: var(--ink); width: 0; }
+.fill { height: 100%; background: var(--chart-a); width: 0; }
 .fill.bad { background: var(--red); }
-.fill.gold { background: var(--ink); }
+.fill.gold { background: var(--chart-b); }
 .maprow { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 36px; align-items: start; }
 @media (max-width: 900px) { .maprow { grid-template-columns: minmax(0, 1fr); } }
 .mapwrap { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -360,7 +360,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 .chart rect { shape-rendering: crispEdges; }
 .chart .a { fill: var(--chart-a); }
 .chart .b { fill: var(--chart-b); }
-.chart .c { fill: var(--chart-c); stroke: var(--ink); stroke-width: 1; }
+.chart .c { fill: var(--chart-c); }
 .chart .bar:hover rect { opacity: 0.8; }
 .chartbox { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding-top: 6px; }
 .chartbox h4 { font-size: 0.8rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
@@ -479,6 +479,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
           <p id="progress" style="font-weight:600">$30M in the fund</p>
           <div class="places" id="places"></div>
           <div class="row" id="endrow"></div>
+          <div class="row"><button class="btn line" type="button" data-go="ad">See the campaign ad</button></div>
         </div>
       </div>
     </section>
