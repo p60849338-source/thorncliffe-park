@@ -170,6 +170,8 @@ td:not(:first-child) { font-weight: 600; }
 .portrait { width: 240px; height: 300px; max-width: 100%; }
 .prof-copy { display: flex; flex-direction: column; gap: 14px; max-width: 68ch; }
 .prof-copy .lede { font-size: 1.2rem; color: var(--ink); }
+.plain { gap: 8px; font-size: 1.08rem; max-width: 70ch; padding-left: 1.2em; }
+.plain b { font-family: var(--head); font-weight: 700; color: var(--green-deep); }
 .sec-h { font-size: 1.5rem; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--rule); }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 14px; }
 .stat { background: #fff; border: 1px solid var(--rule); border-top: 4px solid var(--green); padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -494,11 +496,12 @@ td:not(:first-child) { font-weight: 600; }
         </div>
       </div>
       <h3 class="sec-h">What you are walking into</h3>
-      <div class="stats">
-        <div class="stat"><b>21,108</b><span>people live in Thorncliffe Park (up 9.8% since 2011)</span></div>
-        <div class="stat"><b>32.2</b><span>median age (Toronto: 39.3)</span></div>
-        <div class="stat"><b>27%</b><span>are children under 15 (Toronto: 15%)</span></div>
-        <div class="stat"><b>89%</b><span>of households rent (Toronto: 48%)</span></div>
+      <ul class="plain">
+        <li><b>21,108</b> people live in Thorncliffe Park, up 9.8% since 2011</li>
+        <li>Median age is <b>32.2</b> (Toronto: 39.3)</li>
+        <li><b>27%</b> are children under 15 (Toronto: 15%)</li>
+        <li><b>89%</b> of households rent (Toronto: 48%)</li>
+      </ul>
       </div>
       <h3 class="sec-h">Your ward against the city, 2021</h3>
       <div class="prof-cmp">
@@ -1149,11 +1152,12 @@ td:not(:first-child) { font-weight: 600; }
     if (!Lc) return;
     var idx = LOCS.indexOf(Lc) + 1;
     root.appendChild(placeHead(Lc, "Place " + idx + " of " + LOCS.length));
-    var facts = el("div", "facts");
-    Lc.facts.forEach(function (f, i) {
-      var c = el("div", "fact rise"); c.style.animationDelay = (0.1 * i + 0.1) + "s";
-      c.appendChild(el("span", "big", f.big)); c.appendChild(el("span", "txt", f.txt + (f.cmp ? " (" + f.cmp.replace(/\.$/, "") + ")" : "")));
-      facts.appendChild(c);
+    var facts = el("ul", "plain rise");
+    Lc.facts.forEach(function (f) {
+      var li = el("li", "");
+      li.appendChild(el("b", "", f.big));
+      li.appendChild(document.createTextNode(" " + f.txt + (f.cmp ? " (" + f.cmp.replace(/\.$/, "") + ")" : "")));
+      facts.appendChild(li);
     });
     root.appendChild(facts);
     if (CHARTS[Lc.id]) { var cg = chartGrid(CHARTS[Lc.id]); cg.classList.add("rise"); cg.style.animationDelay = "0.35s"; root.appendChild(cg); }
