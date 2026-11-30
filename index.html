@@ -311,13 +311,28 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 .rec-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1.5px solid var(--ink); font-family: var(--mono); font-size: 0.88rem; }
 .rec-row:last-child { border-bottom: 0; }
 
-/* ---------- ad ---------- */
-#s-ad { gap: 48px; }
-.ad { display: flex; flex-direction: column; gap: 48px; }
+/* ---------- ad: a poster slammed onto a desk ---------- */
+#s-ad { padding-left: 0; padding-right: 0; max-width: none; padding-block: 0 0; gap: 0; }
+.desk { background: #6B4A32; background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0 2px, transparent 2px 11px), repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 7px), linear-gradient(135deg, #7A563A, #5A3C27); padding: clamp(24px, 5vw, 72px) max(16px, env(safe-area-inset-left, 0px)) clamp(40px, 6vw, 96px); perspective: 1400px; overflow: hidden; }
+.poster { position: relative; max-width: 1040px; margin: 0 auto; background: var(--bg); padding: clamp(24px, 4vw, 56px); box-shadow: 0 30px 60px rgba(0,0,0,0.45), 0 2px 0 rgba(255,255,255,0.25) inset; transform-origin: 50% 40%; }
+.poster::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 20% 10%, rgba(255,255,255,0.35), transparent 50%), radial-gradient(ellipse at 90% 90%, rgba(0,0,0,0.08), transparent 60%); mix-blend-mode: multiply; }
+.poster .pin { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F2C14E, #B8860B); box-shadow: 0 2px 4px rgba(0,0,0,0.45); z-index: 3; }
+.poster .pin-tl { top: 14px; left: 14px; } .poster .pin-tr { top: 14px; right: 14px; } .poster .pin-bl { bottom: 14px; left: 14px; } .poster .pin-br { bottom: 14px; right: 14px; }
+.poster.slam { animation: slam 0.7s cubic-bezier(.2,.9,.3,1) both; }
+.desk.shake { animation: shake 0.45s ease 0.55s both; }
+@keyframes slam { 0% { opacity: 0; transform: translateY(-140px) rotateX(28deg) rotate(-7deg) scale(1.18); } 55% { opacity: 1; transform: translateY(0) rotateX(0) rotate(1.2deg) scale(1); } 75% { transform: rotate(-0.6deg) scale(0.995); } 100% { transform: rotate(-0.8deg); } }
+@keyframes shake { 0% { transform: translate(0,0); } 20% { transform: translate(-4px, 3px); } 40% { transform: translate(4px, -2px); } 60% { transform: translate(-3px, 2px); } 80% { transform: translate(2px, -1px); } 100% { transform: none; } }
+.poster:not(.slam) { transform: rotate(-0.8deg); }
+@media (prefers-reduced-motion: reduce) { .poster.slam, .desk.shake { animation: none; } }
+.dust { position: absolute; left: 50%; bottom: -10px; width: 10px; height: 10px; border-radius: 50%; background: rgba(230,220,200,0.7); pointer-events: none; animation: dust 0.8s ease-out 0.5s both; }
+@keyframes dust { from { opacity: 0.9; transform: translate(0,0) scale(1); } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(3); } }
+.ad-actions { position: relative; max-width: 1040px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-left, 0px)) 90px; }
+/* ---------- ad (inner) ---------- */
+.ad { display: flex; flex-direction: column; gap: 44px; }
 .ad-inner { max-width: none; margin: 0; padding: 0; }
 .ad-top { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; }
 @media (max-width: 820px) { .ad-top { grid-template-columns: minmax(0, 1fr); } }
-.ad-top .photo { position: relative; inset: auto; height: 460px; order: 2; margin-right: calc(-1 * max(20px, env(safe-area-inset-right, 0px))); padding: 0; }
+.ad-top .photo { position: relative; inset: auto; height: 420px; order: 2; padding: 0; border: 2.5px solid var(--ink); }
 .ad-top .photo::after { display: none; }
 .ad-title { position: relative; width: 100%; display: flex; flex-direction: column; gap: 22px; order: 1; align-items: flex-start; }
 .ad-title h2 { font-size: clamp(1.6rem, 3.8vw, 2.6rem); display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
@@ -329,7 +344,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 .ad-main .ad-inner { display: flex; flex-direction: column; gap: 48px; }
 .ad-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 640px) { .ad-photos { grid-template-columns: minmax(0, 1fr); } }
-.ad-photos .photo { height: 220px; }
+.ad-photos .photo { height: 220px; border: 2.5px solid var(--ink); }
 .ad-photos .photo:nth-child(2) { transform: translateY(24px); }
 .ad-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 36px; }
 .ad-cols > div { display: flex; flex-direction: column; }
@@ -348,7 +363,6 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 .closing .tape { font-size: clamp(1rem, 2.8vw, 1.6rem); }
 .closing p { font-size: 0.9rem; color: var(--ink-2); max-width: 64ch; }
 #ad-chart { max-width: 680px; }
-.ad-actions { max-width: none; margin: 0; padding: 0; }
 
 /* ---------- charts ---------- */
 .chart { width: 100%; max-width: 100%; height: auto; display: block; font-family: var(--mono); }
@@ -493,6 +507,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 
     <!-- 8. Advertisement -->
     <section class="scene" id="s-ad" aria-label="Advertisement" hidden>
+      <div class="desk"><div class="poster" id="poster"><span class="pin pin-tl"></span><span class="pin pin-tr"></span><span class="pin pin-bl"></span><span class="pin pin-br"></span>
       <div class="ad">
         <div class="ad-top">
           <div class="photo" data-slot="ad-hero" data-label="Downtown Toronto at sunrise from the Leaside Bridge (Sutherland, 2023)"></div>
@@ -551,6 +566,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
           </div>
         </div></div>
       </div>
+      </div></div>
       <div class="ad-actions row"><button class="btn line" type="button" data-go="map">Back to the game</button><button class="btn main" type="button" data-go="intro">Back to the start</button></div>
     </section>
 
@@ -963,6 +979,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     Array.prototype.forEach.call(s.querySelectorAll(".rise"), function (n) { n.style.animation = "none"; void n.offsetWidth; n.style.animation = ""; });
     if (view === "map") mountMainMap();
     if (view === "intro") greetStart();
+    if (view === "ad") slamPoster();
     if (view === "street") animateStreet();
     if (view === "result") animateResult();
     if (view === "end") animateEnd();
@@ -1442,6 +1459,15 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
   }
 
   /* ============ AD ============ */
+  function slamPoster() {
+    var po = $("poster"), desk = po && po.parentNode; if (!po) return;
+    po.classList.remove("slam"); desk.classList.remove("shake");
+    Array.prototype.forEach.call(desk.querySelectorAll(".dust"), function (d) { d.remove(); });
+    void po.offsetWidth;
+    po.classList.add("slam"); desk.classList.add("shake");
+    setTimeout(function () { tone(90, 0.25, "sine", 0.18); tone(60, 0.4, "triangle", 0.14, 0.02); tone(2000, 0.04, "square", 0.03, 0.01); }, reduce ? 0 : 420);
+    if (!reduce) for (var i = 0; i < 14; i++) { var d = el("span", "dust"); var a = Math.PI * (0.05 + Math.random() * 0.9); var r = 80 + Math.random() * 160; d.style.setProperty("--dx", Math.cos(a) * r + "px"); d.style.setProperty("--dy", (-Math.sin(a) * r * 0.5) + "px"); d.style.left = (10 + Math.random() * 80) + "%"; d.style.bottom = (Math.random() * 30) + "px"; po.appendChild(d); }
+  }
   function paintAd() {
     var done = state.ended;
     $("ad-result").textContent = done ? "After your term as councillor: " + verdictTitle(appeal()).toLowerCase() + "." : "";
