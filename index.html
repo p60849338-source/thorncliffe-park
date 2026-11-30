@@ -495,10 +495,10 @@ td:not(:first-child) { font-weight: 600; }
       </div>
       <h3 class="sec-h">What you are walking into</h3>
       <div class="stats">
-        <div class="stat"><b>21,108</b><span>people live in Thorncliffe Park</span><small>2016 Census, up 9.8% since 2011</small></div>
-        <div class="stat"><b>32.2</b><span>median age</span><small>Toronto: 39.3</small></div>
-        <div class="stat"><b>27%</b><span>are children under 15</span><small>Toronto: 15%</small></div>
-        <div class="stat"><b>89%</b><span>of households rent</span><small>Toronto: 48%</small></div>
+        <div class="stat"><b>21,108</b><span>people live in Thorncliffe Park (up 9.8% since 2011)</span></div>
+        <div class="stat"><b>32.2</b><span>median age (Toronto: 39.3)</span></div>
+        <div class="stat"><b>27%</b><span>are children under 15 (Toronto: 15%)</span></div>
+        <div class="stat"><b>89%</b><span>of households rent (Toronto: 48%)</span></div>
       </div>
       <h3 class="sec-h">Your ward against the city, 2021</h3>
       <div class="prof-cmp">
@@ -1152,7 +1152,7 @@ td:not(:first-child) { font-weight: 600; }
     var facts = el("div", "facts");
     Lc.facts.forEach(function (f, i) {
       var c = el("div", "fact rise"); c.style.animationDelay = (0.1 * i + 0.1) + "s";
-      c.appendChild(el("span", "yr", f.yr)); c.appendChild(el("span", "big", f.big)); c.appendChild(el("span", "txt", f.txt)); if (f.cmp) c.appendChild(el("span", "cmp", f.cmp));
+      c.appendChild(el("span", "big", f.big)); c.appendChild(el("span", "txt", f.txt + (f.cmp ? " (" + f.cmp.replace(/\.$/, "") + ")" : "")));
       facts.appendChild(c);
     });
     root.appendChild(facts);
