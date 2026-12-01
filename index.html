@@ -521,11 +521,11 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
           </div>
         </div>
         <div class="ad-band"><div class="ad-inner">
-          <div class="sell"><span class="ring">$55K</span>Median household income<small>Rents here are among the lowest in the Don Valley, 7 km from downtown</small></div>
-          <div class="sell"><span class="ring">83</span>Walk Score<small>Groceries, the mall, the library, schools and the park, all on foot</small></div>
-          <div class="sell"><span class="ring hot">Subway</span>Ontario Line station under construction<small>Today 45% already commute by transit; soon a one-seat ride downtown</small></div>
-          <div class="sell"><span class="ring">32.2</span>Median age<small>Toronto's is 39.3. This is one of the youngest neighbourhoods in the city</small></div>
-          <div class="sell"><span class="ring hot">21,108</span>Neighbours in one square kilometre and a half<small>Customers on your doorstep if you open a business</small></div>
+          <div class="sell"><span class="ring">$55K</span>Median household income</div>
+          <div class="sell"><span class="ring">83</span>Walk Score</div>
+          <div class="sell"><span class="ring hot">Subway</span>Ontario Line station under construction</div>
+          <div class="sell"><span class="ring">32.2</span>Median age</div>
+          <div class="sell"><span class="ring hot">21,108</span>Neighbours in one square kilometre and a half</div>
         </div></div>
         <div class="ad-main"><div class="ad-inner">
           <div class="ad-photos">
@@ -1241,7 +1241,6 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 
     var mapCard = el("div", "card soft"); mapCard.hidden = true;
     var mm = el("div", "minimap"); var inner = el("div", ""); inner.style.width = "100%"; inner.style.height = "100%"; mm.appendChild(inner); mapCard.appendChild(mm);
-    mapCard.appendChild(el("p", "caption", o.map ? o.map : "The map stays as it was."));
     root.appendChild(mapCard);
     streetMap = { card: mapCard, node: inner, Lc: Lc, o: o };
     var row = el("div", "row"); row.hidden = true;
@@ -1332,7 +1331,6 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     frow.appendChild(el("span", "d " + (fd > 0 ? "up" : fd < 0 ? "down" : "flat"), (fd > 0 ? "+" : "") + fd + " → " + state.funds));
     left.appendChild(frow);
     resultAnim.push({ fl: ffl, to: Math.min(100, state.funds * 10), row: frow, d: fd });
-    left.appendChild(el("p", "caption", "The meters are this game's own model of the decision, not a forecast."));
     grid.appendChild(left);
 
     var right = el("div", "card soft");
