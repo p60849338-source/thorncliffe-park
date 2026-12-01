@@ -481,6 +481,14 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
         </table></div>
         <div id="profile-charts" style="display:flex;flex-direction:column;gap:12px"></div>
       </div>
+      <h3 class="sec-h">What the comparison shows</h3>
+      <ul class="plain" style="font-family:var(--body)">
+        <li><b>The ward hides the neighbourhood.</b> Don Valley West has a median household income of $102,000 and 55% of adults with a degree, both above Toronto. Thorncliffe Park, inside it, is at $55,246 with a low-income rate near 37%, about three times the ward's 12.6%. Averages for the ward say nothing about life on Thorncliffe Park Drive.</li>
+        <li><b>Young, not ageing.</b> Toronto's population pyramid is constrictive: few children, widest at ages 25 to 34, with seniors (17%) outnumbering children (14%). Thorncliffe Park's is expansive: 27% children, 10% seniors, median age 32 against 39. The city is getting older; this neighbourhood is young.</li>
+        <li><b>Dependents here are children.</b> Both places have people who depend on the working-age population, but Toronto's 45 per 100 are mostly seniors and Thorncliffe Park's 59 per 100 are mostly children. That changes what the neighbourhood needs: schools, childcare and youth space rather than seniors' services.</li>
+        <li><b>Growing faster than the city.</b> Population rose 9.8% in five years against Toronto's 4.5%, almost entirely through immigration (62.5% of residents were born abroad). Growth is landing in buildings that are already full: 94% high-rise, 89% renting, 35% overcrowded against 14% city-wide.</li>
+        <li><b>Educated but underemployed.</b> 41% hold a degree, close to Toronto's 44%, yet unemployment is 12.7% against 8.2%. The gap is credential recognition and language, not skills.</li>
+      </ul>
       <div class="row"><button class="btn main" type="button" data-go="map">Open the map</button></div>
     </section>
 
@@ -1122,7 +1130,11 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     });
     root.appendChild(facts);
     if (CHARTS[Lc.id]) { var cg = chartGrid(CHARTS[Lc.id]); cg.classList.add("rise"); cg.style.animationDelay = "0.35s"; root.appendChild(cg); }
-    if (Lc.id === "school") { var py = el("div", "photo"); py.setAttribute("data-slot", "pyramid"); py.setAttribute("data-label", "Population pyramid, City of Toronto 2016 neighbourhood profile"); py.style.height = "240px"; py.style.maxWidth = "640px"; root.appendChild(py); }
+    if (Lc.id === "school") {
+      var pyNote = el("ul", "plain rise"); pyNote.style.fontFamily = "var(--body)";
+      [["Expansive pyramid.", " A wide base of children and a narrow top of seniors: 27% under 15, 10% over 65. Toronto's pyramid is the opposite shape, constrictive, widest at 25 to 34."], ["Largest group: working-age adults, 25 to 54, at 43%.", " Followed by children at 27%. This is a neighbourhood of young families, many of whom arrived as adults and had children here."], ["What it means.", " Demand falls on schools, childcare, playgrounds and youth programs. Thorncliffe Park Public School has been one of the largest elementary schools in North America. Demand for seniors' services is lower than in the rest of the city."]].forEach(function (r) { var li = el("li", ""); li.appendChild(el("b", "", r[0])); li.appendChild(document.createTextNode(r[1])); pyNote.appendChild(li); });
+      root.appendChild(pyNote);
+      var py = el("div", "photo"); py.setAttribute("data-slot", "pyramid"); py.setAttribute("data-label", "Population pyramid, City of Toronto 2016 neighbourhood profile"); py.style.height = "240px"; py.style.maxWidth = "640px"; root.appendChild(py); }
     var iss = el("div", "issue rise"); iss.style.animationDelay = "0.45s";
     iss.appendChild(el("span", "ico", "!"));
     var ib = el("div", ""); ib.appendChild(el("h3", "", Lc.issue.title)); ib.appendChild(el("p", "", Lc.issue.body)); iss.appendChild(ib);
