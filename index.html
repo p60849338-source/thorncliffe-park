@@ -518,11 +518,11 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
           </div>
         </div>
         <div class="ad-band"><div class="ad-inner">
-          <div class="sell"><span class="ring">32.2</span>Median age<small>Toronto: 39.3 (2016)</small></div>
-          <div class="sell"><span class="ring">83</span>Walk Score<small>Groceries, shops and schools on foot</small></div>
-          <div class="sell"><span class="ring">45%</span>Already commute by transit<small>Ontario Line station under construction</small></div>
-          <div class="sell"><span class="ring hot">21,108</span>Neighbours and customers<small>6,787 per km²; Toronto averages 4,428</small></div>
-          <div class="sell"><span class="ring hot">71%</span>Grew up speaking a language other than English or French<small>Urdu, Persian, Pashto, Tagalog, Gujarati, Arabic</small></div>
+          <div class="sell"><span class="ring">$55K</span>Median household income<small>Rents here are among the lowest in the Don Valley, 7 km from downtown</small></div>
+          <div class="sell"><span class="ring">83</span>Walk Score<small>Groceries, the mall, the library, schools and the park, all on foot</small></div>
+          <div class="sell"><span class="ring hot">Subway</span>Ontario Line station under construction<small>Today 45% already commute by transit; soon a one-seat ride downtown</small></div>
+          <div class="sell"><span class="ring">32.2</span>Median age<small>Toronto's is 39.3. This is one of the youngest neighbourhoods in the city</small></div>
+          <div class="sell"><span class="ring hot">21,108</span>Neighbours in one square kilometre and a half<small>Customers on your doorstep if you open a business</small></div>
         </div></div>
         <div class="ad-main"><div class="ad-inner">
           <div class="ad-photos">
@@ -532,32 +532,32 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
           </div>
           <div class="ad-cols">
             <div>
-              <h3>What our generation needs</h3>
-              <div class="timeline">
-                <div class="tl"><span class="when">Now</span><span>Rentals we can afford, fast internet, and somewhere to study or work that is not a bed.</span></div>
-                <div class="tl"><span class="when">In 5 years</span><span>The Ontario Line open, more childcare, and bike lanes that connect to it.</span></div>
-                <div class="tl"><span class="when">In 10+ years</span><span>Family-sized homes, good jobs close by, and enough school space for our kids.</span></div>
-              </div>
+              <h3>Why move here</h3>
+              <ul class="plain" style="font-family:var(--body);font-size:0.95rem">
+                <li><b>Location without the price.</b> Seven kilometres from downtown, next to the Don Valley trails, and a short bus to Line 2 today, with an Ontario Line stop on the way.</li>
+                <li><b>Everything within a walk.</b> East York Town Centre, a Costco, a library, two schools and a 24-hour pharmacy sit inside or beside the loop.</li>
+                <li><b>Food from 30 countries.</b> Pakistani, Afghan, Filipino, Gujarati and Arab kitchens on Overlea and Thorncliffe Park Drive, at neighbourhood prices.</li>
+                <li><b>Green on three sides.</b> The Don Valley ravine wraps the neighbourhood: trails, Leaside Park and the river ten minutes from any tower.</li>
+                <li><b>Two hospitals close by.</b> Michael Garron and Sunnybrook are both a short drive or bus ride away.</li>
+              </ul>
             </div>
             <div>
-              <h3>Five things we are asking for</h3>
-              <ol class="asks" id="ad-asks">
-                <li><span>Protect tenants and build affordable, family-sized units near the new station</span></li>
-                <li><span>Open a newcomer job and credential hub</span></li>
-                <li><span>Add protected bike lanes linking the station and the ravine trails</span></li>
-                <li><span>Create youth and co-working spaces with late hours</span></li>
-                <li><span>Keep commercial rents affordable for local small businesses</span></li>
-              </ol>
+              <h3>What you get as a young person</h3>
+              <div class="timeline">
+                <div class="tl"><span class="when">Now</span><span>Apartments you can actually afford near the core, fast transit to downtown, and a community where most people arrived young and started from scratch, like you.</span></div>
+                <div class="tl"><span class="when">In 5 years</span><span>A subway station at your door, new childcare and protected bike lanes to the ravine: the neighbourhood is about to get much easier to live in.</span></div>
+                <div class="tl"><span class="when">In 10+ years</span><span>Family-sized homes around the station and jobs in a neighbourhood that is growing faster than Toronto. Get in before the prices catch up.</span></div>
+              </div>
             </div>
             <div class="honest">
-              <h3>The honest part</h3>
+              <h3>Open a business here</h3>
               <ul>
-                <li>35% of homes are overcrowded (Toronto: 14%), and about 48% of households spend 30% or more of their income on housing (Toronto: 38%).</li>
-                <li>Unemployment is 12.7% even though 41.1% hold a degree.</li>
-                <li>About 400 tenants at one building are fighting an above-guideline rent increase.</li>
-                <li>Median household income is $55,246, under the city's $65,829.</li>
+                <li>21,108 people live within a 15-minute walk of Overlea Boulevard, and the population grew 9.8% in five years, twice Toronto's rate.</li>
+                <li>27% of residents are under 15: tutoring, childcare, sports and family food all have a built-in market.</li>
+                <li>71% of residents speak a language other than English or French at home. Serve one community well and the word travels.</li>
+                <li>Commercial rents are a fraction of downtown's, and a subway station is coming to the main street.</li>
               </ul>
-              <p style="margin-top:10px">That is exactly why the five asks matter. The people, the location and the transit are already here. The rest is a choice.</p>
+              <p style="margin-top:10px">Thorncliffe Park is where Toronto's new arrivals land first. The neighbourhood that welcomes them will be the one that grows with them.</p>
             </div>
           </div>
           <div id="ad-chart"></div>
@@ -1472,7 +1472,8 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     var done = state.ended;
     $("ad-result").textContent = done ? "After your term as councillor: " + verdictTitle(appeal()).toLowerCase() + "." : "";
     var got = fundedRecs();
-    Array.prototype.forEach.call($("ad-asks").querySelectorAll("li"), function (li, i) {
+    var asks = $("ad-asks"); if (!asks) return;
+    Array.prototype.forEach.call(asks.querySelectorAll("li"), function (li, i) {
       var old = li.querySelector(".tag"); if (old) old.remove();
       if (done) li.querySelector("span").appendChild(el("span", "tag " + (got[i] ? "yes" : "no"), got[i] ? "You funded this" : "Not funded in your term"));
     });
