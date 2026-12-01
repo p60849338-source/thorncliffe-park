@@ -84,7 +84,7 @@ body.editing [contenteditable="true"].edited { outline-style: double; }
 @keyframes floaty { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-30px); } }
 
 /* ---------- the stamp, the asterisk, the underline ---------- */
-.stamp, .head-block > h2, .sec-h, .ask, .outcome, .verdict h2, .ad-cols h3, .issue h3, .briefing h3, .doc h3 { display: inline-block; align-self: flex-start; border: 2.5px solid var(--ink); padding: 10px 22px; background: var(--bg); font-family: var(--mono); font-weight: 700; text-transform: uppercase; transform: rotate(-2deg); transform-origin: left center; max-width: 100%; }
+.stamp, .head-block > h2, .sec-h, .ask, .outcome, .verdict h2, .cp-cols h3, .issue h3, .briefing h3, .doc h3 { display: inline-block; align-self: flex-start; border: 2.5px solid var(--ink); padding: 10px 22px; background: var(--bg); font-family: var(--mono); font-weight: 700; text-transform: uppercase; transform: rotate(-2deg); transform-origin: left center; max-width: 100%; }
 .head-block > h2 { font-size: clamp(1.4rem, 3.2vw, 2.2rem); margin: 6px 0 10px 6px; }
 .sec-h { font-size: 1.1rem; margin: 8px 0 4px 6px; }
 .prose { display: flex; flex-direction: column; gap: 14px; max-width: 72ch; font-size: 1.02rem; line-height: 1.6; }
@@ -92,7 +92,7 @@ body.editing [contenteditable="true"].edited { outline-style: double; }
 .outcome { font-size: clamp(1.1rem, 2.6vw, 1.7rem); }
 .doc h3 { font-size: 1rem; transform: rotate(-1.5deg); margin-top: 18px; }
 .issue h3, .briefing h3 { font-size: 1.05rem; transform: rotate(1.5deg); margin-bottom: 14px; }
-.ad-cols h3 { font-size: 1rem; margin-bottom: 18px; transform: rotate(-2deg); }
+.cp-cols h3 { font-size: 1rem; margin-bottom: 18px; transform: rotate(-2deg); }
 .verdict h2 { font-size: clamp(1.4rem, 3.4vw, 2.2rem); transform: rotate(-2deg); }
 .plain, .doc ul, .briefing ul, .honest ul, .prof-copy ul { list-style: none; padding-left: 0; }
 .plain li, .doc li, .briefing li, .honest li, .prof-copy li { position: relative; padding-left: 34px; }
@@ -316,7 +316,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 .rec-row:last-child { border-bottom: 0; }
 
 /* ---------- ad: a poster slammed onto a desk ---------- */
-#s-ad { padding-left: 0; padding-right: 0; max-width: none; padding-block: 0 0; gap: 0; }
+#s-campaign { padding-left: 0; padding-right: 0; max-width: none; padding-block: 0 0; gap: 0; }
 .desk { background: #6B4A32; background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0 2px, transparent 2px 11px), repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 7px), linear-gradient(135deg, #7A563A, #5A3C27); padding: clamp(24px, 5vw, 72px) max(16px, env(safe-area-inset-left, 0px)) clamp(40px, 6vw, 96px); perspective: 1400px; overflow: hidden; }
 .poster { position: relative; max-width: 1040px; margin: 0 auto; background: var(--bg); padding: clamp(24px, 4vw, 56px); box-shadow: 0 30px 60px rgba(0,0,0,0.45), 0 2px 0 rgba(255,255,255,0.25) inset; transform-origin: 50% 40%; }
 .poster::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 20% 10%, rgba(255,255,255,0.35), transparent 50%), radial-gradient(ellipse at 90% 90%, rgba(0,0,0,0.08), transparent 60%); mix-blend-mode: multiply; }
@@ -330,28 +330,28 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 @media (prefers-reduced-motion: reduce) { .poster.slam, .desk.shake { animation: none; } }
 .dust { position: absolute; left: 50%; bottom: -10px; width: 10px; height: 10px; border-radius: 50%; background: rgba(230,220,200,0.7); pointer-events: none; animation: dust 0.8s ease-out 0.5s both; }
 @keyframes dust { from { opacity: 0.9; transform: translate(0,0) scale(1); } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(3); } }
-.ad-actions { position: relative; max-width: 1040px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-left, 0px)) 90px; }
+.cp-actions { position: relative; max-width: 1040px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-left, 0px)) 90px; }
 /* ---------- ad (inner) ---------- */
-.ad { display: flex; flex-direction: column; gap: 44px; }
-.ad-inner { max-width: none; margin: 0; padding: 0; }
-.ad-top { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; }
-@media (max-width: 820px) { .ad-top { grid-template-columns: minmax(0, 1fr); } }
-.ad-top .photo { position: relative; inset: auto; height: 420px; order: 2; padding: 0; border: 2.5px solid var(--ink); }
-.ad-top .photo::after { display: none; }
-.ad-title { position: relative; width: 100%; display: flex; flex-direction: column; gap: 22px; order: 1; align-items: flex-start; }
-.ad-title h2 { font-size: clamp(1.6rem, 3.8vw, 2.6rem); display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
-.ad-title h2 em { font-style: normal; display: inline-block; border: 2.5px solid var(--ink); padding: 10px 22px; background: var(--bg); transform: rotate(-2deg); }
-.ad-title p { font-family: var(--mono); font-size: 0.95rem; max-width: 44ch; }
-.ad-band .ad-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 28px; border-top: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); padding: 28px 0; }
+.campaign { display: flex; flex-direction: column; gap: 44px; }
+.cp-inner { max-width: none; margin: 0; padding: 0; }
+.cp-top { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+@media (max-width: 820px) { .cp-top { grid-template-columns: minmax(0, 1fr); } }
+.cp-top .photo { position: relative; inset: auto; height: 420px; order: 2; padding: 0; border: 2.5px solid var(--ink); }
+.cp-top .photo::after { display: none; }
+.cp-title { position: relative; width: 100%; display: flex; flex-direction: column; gap: 22px; order: 1; align-items: flex-start; }
+.cp-title h2 { font-size: clamp(1.6rem, 3.8vw, 2.6rem); display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.cp-title h2 em { font-style: normal; display: inline-block; border: 2.5px solid var(--ink); padding: 10px 22px; background: var(--bg); transform: rotate(-2deg); }
+.cp-title p { font-family: var(--mono); font-size: 0.95rem; max-width: 44ch; }
+.cp-band .cp-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 28px; border-top: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); padding: 28px 0; }
 .sell { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 10px; font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; }
 .sell small { text-transform: none; font-family: var(--body); font-size: 0.85rem; color: var(--ink-2); }
-.ad-main .ad-inner { display: flex; flex-direction: column; gap: 48px; }
-.ad-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 640px) { .ad-photos { grid-template-columns: minmax(0, 1fr); } }
-.ad-photos .photo { height: 220px; border: 2.5px solid var(--ink); }
-.ad-photos .photo:nth-child(2) { transform: translateY(24px); }
-.ad-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 36px; }
-.ad-cols > div { display: flex; flex-direction: column; }
+.cp-main .cp-inner { display: flex; flex-direction: column; gap: 48px; }
+.cp-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 640px) { .cp-photos { grid-template-columns: minmax(0, 1fr); } }
+.cp-photos .photo { height: 220px; border: 2.5px solid var(--ink); }
+.cp-photos .photo:nth-child(2) { transform: translateY(24px); }
+.cp-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 36px; }
+.cp-cols > div { display: flex; flex-direction: column; }
 .timeline { display: flex; flex-direction: column; }
 .tl { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-top: 1.5px solid var(--ink); font-size: 0.95rem; }
 .tl:last-child { border-bottom: 1.5px solid var(--ink); }
@@ -367,9 +367,9 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 .closing { text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; }
 .closing .tape { font-size: clamp(1rem, 2.8vw, 1.6rem); }
 .closing p { font-size: 0.9rem; color: var(--ink-2); max-width: 64ch; }
-.ad-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
-@media (max-width: 820px) { .ad-pair { grid-template-columns: minmax(0, 1fr); } }
-#ad-chart .chartbox .chart { max-width: none; }
+.cp-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (max-width: 820px) { .cp-pair { grid-template-columns: minmax(0, 1fr); } }
+#cp-chart .chartbox .chart { max-width: none; }
 
 /* ---------- charts ---------- */
 .chart { width: 100%; max-width: 100%; height: auto; display: block; font-family: var(--mono); }
@@ -397,7 +397,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 .refs { display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem; }
 .refs p { padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; }
 .verify { border: 2px dashed var(--ink); padding: 12px 14px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 6px; }
-@media print { .fab, .ad-actions, .curtain { display: none !important; } .scene { padding-block: 0; max-width: none; } .ad-top .photo { height: 300px; } }
+@media print { .fab, .cp-actions, .curtain { display: none !important; } .scene { padding-block: 0; max-width: none; } .cp-top .photo { height: 300px; } }
 </style>
 </head>
 <body>
@@ -438,12 +438,12 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
             </div>
             <div class="row" id="intro-actions" hidden>
               <button class="btn hot" type="button" data-go="profile">Start your term</button>
-              <button class="btn line" type="button" data-go="ad">Skip to the ad</button>
+              <button class="btn line" type="button" data-go="campaign">Skip to the ad</button>
             </div>
           </div>
         </div>
       </div>
-      <div class="jump"><button type="button" data-go="profile">Your profile</button><button type="button" data-go="map">The map</button><button type="button" data-go="ad">The ad</button><button type="button" id="restart-intro" hidden>Start over</button></div>
+      <div class="jump"><button type="button" data-go="profile">Your profile</button><button type="button" data-go="map">The map</button><button type="button" data-go="campaign">The ad</button><button type="button" id="restart-intro" hidden>Start over</button></div>
     </section>
 
     <!-- 2. Profile -->
@@ -511,7 +511,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
           <p id="progress" style="font-weight:600">$30M in the fund</p>
           <div class="places" id="places"></div>
           <div class="row" id="endrow"></div>
-          <div class="row"><button class="btn line" type="button" data-go="ad">See the campaign ad</button><button class="btn line" type="button" id="restart-map" hidden>Start over</button></div>
+          <div class="row"><button class="btn line" type="button" data-go="campaign">See the campaign ad</button><button class="btn line" type="button" id="restart-map" hidden>Start over</button></div>
         </div>
       </div>
     </section>
@@ -524,30 +524,30 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     <section class="scene" id="s-end" aria-label="End of term" hidden></section>
 
     <!-- 8. Advertisement -->
-    <section class="scene" id="s-ad" aria-label="Advertisement" hidden>
+    <section class="scene" id="s-campaign" aria-label="Advertisement" hidden>
       <div class="desk"><div class="poster" id="poster"><span class="pin pin-tl"></span><span class="pin pin-tr"></span><span class="pin pin-bl"></span><span class="pin pin-br"></span>
-      <div class="ad">
-        <div class="ad-top">
-          <div class="photo" data-slot="ad-hero" data-label="Downtown Toronto at sunrise from the Leaside Bridge"></div>
-          <div class="ad-inner ad-title">
+      <div class="campaign">
+        <div class="cp-top">
+          <div class="photo" data-slot="cp-hero" data-label="Downtown Toronto at sunrise from the Leaside Bridge"></div>
+          <div class="cp-inner cp-title">
             <h2><span>Move to</span><em>Thorncliffe Park</em></h2>
             <p>Young, walkable, multilingual, and about to get a subway station. Your next apartment, or your next storefront.</p>
-            <p class="caption" id="ad-result" style="color:#C9DDD0"></p>
+            <p class="caption" id="cp-result" style="color:#C9DDD0"></p>
           </div>
         </div>
-        <div class="ad-band"><div class="ad-inner">
+        <div class="cp-band"><div class="cp-inner">
           <div class="sell"><span class="ring">83</span>Walk Score</div>
           <div class="sell"><span class="ring hot">Subway</span>Ontario Line station under construction</div>
           <div class="sell"><span class="ring">32.2</span>Median age</div>
           <div class="sell"><span class="ring hot">21,108</span>Neighbours in one square kilometre and a half</div>
         </div></div>
-        <div class="ad-main"><div class="ad-inner">
-          <div class="ad-photos">
-            <div class="photo" data-slot="ad-1" data-label="Overlea Boulevard, 2023"></div>
-            <div class="photo" data-slot="ad-2" data-label="R.V. Burgess Park, 2023"></div>
-            <div class="photo" data-slot="ad-3" data-label="Thorncliffe Park Community Garden, 2019"></div>
+        <div class="cp-main"><div class="cp-inner">
+          <div class="cp-photos">
+            <div class="photo" data-slot="cp-1" data-label="Overlea Boulevard, 2023"></div>
+            <div class="photo" data-slot="cp-2" data-label="R.V. Burgess Park, 2023"></div>
+            <div class="photo" data-slot="cp-3" data-label="Thorncliffe Park Community Garden, 2019"></div>
           </div>
-          <div class="ad-cols">
+          <div class="cp-cols">
             <div>
               <h3>Why move here</h3>
               <ul class="plain" style="font-family:var(--body);font-size:0.95rem">
@@ -567,7 +567,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
               </div>
             </div>
           </div>
-          <div class="ad-pair">
+          <div class="cp-pair">
             <div class="honest" id="biz-box">
 <h3>Open a business here</h3>
               <ul>
@@ -579,7 +579,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
               <p style="margin-top:10px">Thorncliffe Park is where Toronto's new arrivals land first. The neighbourhood that welcomes them will be the one that grows with them.</p>
             
             </div>
-            <div id="ad-chart"></div>
+            <div id="cp-chart"></div>
           </div>
           <div class="closing">
             <span class="tape">Move in before everyone else does.</span>
@@ -588,7 +588,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
         </div></div>
       </div>
       </div></div>
-      <div class="ad-actions row"><button class="btn line" type="button" data-go="map">Back to the game</button><button class="btn main" type="button" id="restart-ad">Play again</button></div>
+      <div class="cp-actions row"><button class="btn line" type="button" data-go="map">Back to the game</button><button class="btn main" type="button" id="restart-cp">Play again</button></div>
     </section>
 
   </main>
@@ -833,8 +833,8 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
   var SAVE_KEY = "thorncliffe-game-v6";
   function fresh() { return { funds: START_FUNDS, m: { h: BASE.h, j: BASE.j, g: BASE.g, c: BASE.c }, picks: {}, view: "intro", place: null, ended: false, forceEnd: false }; }
   var state = fresh();
-  var VIEWS = ["intro", "profile", "map", "place", "decision", "street", "result", "end", "ad"];
-  var HASHABLE = ["intro", "profile", "map", "ad"];
+  var VIEWS = ["intro", "profile", "map", "place", "decision", "street", "result", "end", "campaign"];
+  var HASHABLE = ["intro", "profile", "map", "campaign"];
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var current = null, lastBefore = null;
 
@@ -907,7 +907,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     var ul = $("photo-credits"); if (!ul) return;
     while (ul.firstChild) ul.removeChild(ul.firstChild);
     var rows = [];
-    Array.prototype.forEach.call(document.querySelectorAll("#s-intro .photo[data-slot], #s-profile .photo[data-slot], #s-ad .photo[data-slot]"), function (box) { rows.push([box.getAttribute("data-slot"), box.getAttribute("data-label")]); });
+    Array.prototype.forEach.call(document.querySelectorAll("#s-intro .photo[data-slot], #s-profile .photo[data-slot], #s-campaign .photo[data-slot]"), function (box) { rows.push([box.getAttribute("data-slot"), box.getAttribute("data-label")]); });
     LOCS.forEach(function (L) { rows.push(["place-" + L.id, L.photoLabel || L.name]); });
     rows.forEach(function (r) { var li = el("li", ""); li.appendChild(el("b", "", r[1] + " ")); li.appendChild(el("span", "tag " + (photoState[r[0]] ? "yes" : "no"), photoState[r[0]] ? "in place" : "placeholder")); ul.appendChild(li); });
   }
@@ -978,7 +978,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
   }
 
   /* ============ SCENE CHANGES ============ */
-  var SCENE_NAMES = { intro: "", profile: "Your profile", map: "The neighbourhood", place: "", decision: "Decision", street: "On the street", result: "The map and the meters", end: "End of term", ad: "The campaign", sources: "Field guide" };
+  var SCENE_NAMES = { intro: "", profile: "Your profile", map: "The neighbourhood", place: "", decision: "Decision", street: "On the street", result: "The map and the meters", end: "End of term", campaign: "The campaign", sources: "Field guide" };
   function show(view) {
     VIEWS.forEach(function (v) { $("s-" + v).hidden = v !== view; });
     current = view;
@@ -989,7 +989,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     Array.prototype.forEach.call(s.querySelectorAll(".rise"), function (n) { n.style.animation = "none"; void n.offsetWidth; n.style.animation = ""; });
     if (view === "map") mountMainMap();
     if (view === "intro") greetStart();
-    if (view === "ad") { slamPoster(); setTimeout(selfHeal, 300); }
+    if (view === "campaign") { slamPoster(); setTimeout(selfHeal, 300); }
     if (view === "street") animateStreet();
     if (view === "result") animateResult();
     if (view === "end") animateEnd();
@@ -1008,7 +1008,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     if (view === "street") buildStreet();
     if (view === "result") buildResult();
     if (view === "end") buildEnd();
-    if (view === "ad") paintAd();
+    if (view === "campaign") paintAd();
     afterBuild();
     save();
     if (!current || reduce) { show(view); return; }
@@ -1023,7 +1023,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 
   function paintBudget(bump) {
     var chip = $("budget"); chip.querySelector("b").textContent = money(state.funds);
-    chip.hidden = ["intro", "ad"].indexOf(state.view) !== -1;
+    chip.hidden = ["intro", "campaign"].indexOf(state.view) !== -1;
     if (bump && !reduce) { chip.classList.remove("bump"); void chip.offsetWidth; chip.classList.add("bump"); }
   }
 
@@ -1463,7 +1463,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     card.appendChild(recs);
     var k = Object.keys(got).length;
     var row = el("div", "row");
-    row.appendChild(btn("btn hot", "See the campaign ad", function () { SFX.click(); go("ad"); }));
+    row.appendChild(btn("btn hot", "See the campaign ad", function () { SFX.click(); go("campaign"); }));
     row.appendChild(btn("btn line", "Play again", function () { SFX.click(); state = fresh(); save(); go("intro"); }));
     card.appendChild(row); root.appendChild(card);
   }
@@ -1494,9 +1494,9 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
   }
   function paintAd() {
     var done = state.ended;
-    $("ad-result").textContent = done ? "After your term as councillor: " + verdictTitle(appeal()).toLowerCase() + "." : "";
+    $("cp-result").textContent = done ? "After your term as councillor: " + verdictTitle(appeal()).toLowerCase() + "." : "";
     var got = fundedRecs();
-    var asks = $("ad-asks"); if (!asks) return;
+    var asks = $("cp-asks"); if (!asks) return;
     Array.prototype.forEach.call(asks.querySelectorAll("li"), function (li, i) {
       var old = li.querySelector(".tag"); if (old) old.remove();
       if (done) li.querySelector("span").appendChild(el("span", "tag " + (got[i] ? "yes" : "no"), got[i] ? "You funded this" : "Not funded in your term"));
@@ -1572,7 +1572,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     svg.appendChild(svgEl("text", { x: left, y: top + rows.length * rh + 10, class: "ax" }, "Green: Thorncliffe Park. Amber: Toronto. Bars are to scale within each pair."));
   }
   $("profile-charts").appendChild(chartGrid(PROFILE_CHARTS));
-  $("ad-chart").appendChild(barChart(AD_CHART));
+  $("cp-chart").appendChild(barChart(AD_CHART));
 
   /* ============ INTRO: the councillor talks you in (scripted for the game) ============ */
   var GREET = [
@@ -1662,7 +1662,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
   function afterBuild() { if (editing) setEditable(true); }
 
   function restart() { SFX.click(); state = fresh(); greetDone = false; greetI = 0; save(); if (mainOverlays) { mainOverlays.remove(); mainOverlays = null; } go("intro"); }
-  ["restart-map", "restart-intro", "restart-ad"].forEach(function (id) { var b = $(id); if (b) b.addEventListener("click", restart); });
+  ["restart-map", "restart-intro", "restart-cp"].forEach(function (id) { var b = $(id); if (b) b.addEventListener("click", restart); });
   function paintRestart() { var any = doneCount() > 0; ["restart-map", "restart-intro"].forEach(function (id) { var b = $(id); if (b) b.hidden = !any; }); }
 
   /* ============ BOOT ============ */
@@ -1685,10 +1685,10 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     else start((hot && hot.data && hot.data.m) ? hot.data : load());
   }
   try { if (/[?&]reset\b/.test(location.search)) { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(EDIT_KEY); localEdits = {}; history.replaceState(null, "", location.pathname + location.hash); } } catch (e) {}
-  var BUILD = "2026-12-01c";
+  var BUILD = "2026-12-01d";
   window.addEventListener("error", function (e) { try { (window.__errs = window.__errs || []).push(String(e.message || e)); } catch (x) {} });
   function selfHeal() {
-    var ad = document.querySelector("#s-ad .ad"); if (!ad) return;
+    var ad = document.querySelector("#s-campaign .campaign"); if (!ad) return;
     if (ad.getBoundingClientRect().height < 200) {
       Array.prototype.forEach.call(document.querySelectorAll("[data-empty]"), function (n) { n.removeAttribute("data-empty"); });
       localEdits = {}; try { localStorage.removeItem(EDIT_KEY); } catch (e) {}
@@ -1699,7 +1699,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     if (!/[?&]debug\b/.test(location.search)) return;
     var d = el("pre", ""); d.style.cssText = "position:fixed;left:8px;top:8px;z-index:5000;background:#fff;color:#000;font:12px/1.4 monospace;padding:10px;max-width:90vw;max-height:60vh;overflow:auto;border:2px solid #000;white-space:pre-wrap";
     function paint() {
-      var ad = document.querySelector("#s-ad .ad");
+      var ad = document.querySelector("#s-campaign .campaign");
       var empties = Array.prototype.map.call(document.querySelectorAll("[data-empty]"), function (n) { return n.tagName + "." + n.className + " kids=" + n.children.length + " <" + (n.getAttribute("data-o") || "").slice(0, 60) + ">"; });
       d.textContent = "build " + BUILD + "\nview " + current + "\nad height " + (ad ? Math.round(ad.getBoundingClientRect().height) : "n/a") + "\nad display " + (ad ? getComputedStyle(ad).display : "") + "\nleaflet " + (window.L ? "ok" : "MISSING") + "\nfileEdits " + Object.keys(fileEdits).length + "\nlocalEdits " + JSON.stringify(localEdits).slice(0, 300) + "\nempties " + empties.length + "\n" + empties.join("\n") + "\nerrors " + JSON.stringify(window.__errs || []);
     }
