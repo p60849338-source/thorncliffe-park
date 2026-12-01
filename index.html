@@ -66,8 +66,8 @@ body.editing [contenteditable="true"].edited { outline-style: double; }
 /* ---------- stage + scenes ---------- */
 .stage { flex: 1; display: flex; flex-direction: column; }
 @media (min-width: 1260px) {
-  body { background: #CFCCBA; }
-  .stage { max-width: 1180px; width: 100%; margin: 28px auto 40px; background: var(--bg); border: 2.5px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); }
+  body { background: #1D1A3B; background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.07) 1px, transparent 1.5px); background-size: 22px 22px; }
+  .stage { max-width: 1180px; width: 100%; margin: 28px auto 40px; background: var(--bg); border: 2.5px solid var(--ink); box-shadow: 10px 10px 0 #E0702A; }
   .scene { padding-left: 32px; padding-right: 32px; }
   .desk { margin-left: 0; margin-right: 0; }
 }
@@ -1683,7 +1683,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     else start((hot && hot.data && hot.data.m) ? hot.data : load());
   }
   try { if (/[?&]reset\b/.test(location.search)) { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(EDIT_KEY); localEdits = {}; history.replaceState(null, "", location.pathname + location.hash); } } catch (e) {}
-  var BUILD = "2026-12-01h";
+  var BUILD = "2026-12-01i";
   window.addEventListener("error", function (e) { try { (window.__errs = window.__errs || []).push(String(e.message || e)); } catch (x) {} });
   function selfHeal() {
     var ad = document.querySelector("#s-campaign .campaign"); if (!ad) return;
