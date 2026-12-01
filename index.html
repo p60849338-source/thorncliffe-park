@@ -32,7 +32,7 @@
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: clamp(16px, 0.95vw, 19px); line-height: 1.5; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4 { font-family: var(--mono); margin: 0; line-height: 1.1; text-wrap: balance; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
 p { margin: 0; }
 ul, ol { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
@@ -65,7 +65,7 @@ body.editing [contenteditable="true"].edited { outline-style: double; }
 
 /* ---------- stage + scenes ---------- */
 .stage { flex: 1; display: flex; flex-direction: column; }
-.scene { flex: 1; display: flex; flex-direction: column; gap: 40px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 36px 100px; width: 100%; max-width: 1180px; margin: 0 auto; }
+.scene { flex: 1; display: flex; flex-direction: column; gap: clamp(32px, 3vw, 56px); padding-left: max(20px, 3vw, env(safe-area-inset-left, 0px)); padding-right: max(20px, 3vw, env(safe-area-inset-right, 0px)); padding-block: clamp(28px, 3vw, 56px) 110px; width: 100%; max-width: 1680px; margin: 0 auto; }
 .curtain { position: fixed; inset: 0; z-index: 2000; pointer-events: none; background: var(--ink); transform: translateX(-120%); display: flex; align-items: center; justify-content: center; color: var(--bg); font-family: var(--mono); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: clamp(1.2rem, 3.6vw, 2.2rem); }
 .curtain::after { display: none; }
 @media (prefers-reduced-motion: no-preference) {
@@ -87,7 +87,7 @@ body.editing [contenteditable="true"].edited { outline-style: double; }
 .stamp, .head-block > h2, .sec-h, .ask, .outcome, .verdict h2, .cp-cols h3, .issue h3, .briefing h3, .doc h3 { display: inline-block; align-self: flex-start; border: 2.5px solid var(--ink); padding: 10px 22px; background: var(--bg); font-family: var(--mono); font-weight: 700; text-transform: uppercase; transform: rotate(-2deg); transform-origin: left center; max-width: 100%; }
 .head-block > h2 { font-size: clamp(1.4rem, 3.2vw, 2.2rem); margin: 6px 0 10px 6px; }
 .sec-h { font-size: 1.1rem; margin: 8px 0 4px 6px; }
-.prose { display: flex; flex-direction: column; gap: 14px; max-width: 72ch; font-size: 1.02rem; line-height: 1.6; }
+.prose { display: flex; flex-direction: column; gap: 14px; max-width: 78ch; font-size: 1.02rem; line-height: 1.6; }
 .ask { font-size: clamp(1rem, 2.2vw, 1.4rem); transform: rotate(1.5deg); max-width: 92%; }
 .outcome { font-size: clamp(1.1rem, 2.6vw, 1.7rem); }
 .doc h3 { font-size: 1rem; transform: rotate(-1.5deg); margin-top: 18px; }
@@ -133,7 +133,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 .tablewrap { overflow-x: auto; }
 
 /* ---------- intro ---------- */
-.hero-title { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: stretch; min-height: 460px; }
+.hero-title { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: stretch; min-height: min(560px, 60vh); }
 @media (max-width: 760px) { .hero-title { grid-template-columns: minmax(0, 1fr); min-height: 0; } }
 .hero-title .t { display: flex; flex-direction: column; gap: 26px; padding: 28px 0; justify-content: center; align-items: flex-start; }
 .hero-title .kicker { font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
@@ -143,10 +143,10 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 .hero-title h1 .stamp:nth-child(2) { transform: rotate(2deg); margin-left: 12%; }
 .hero-title .arrow { width: 120px; height: 70px; margin-left: 30%; }
 .hero-title .hero-meta { font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; }
-.hero-title .photo { min-height: 320px; margin-right: calc(-1 * max(20px, env(safe-area-inset-right, 0px))); padding: 0; }
+.hero-title .photo { min-height: 320px; margin-right: calc(-1 * max(20px, 3vw, env(safe-area-inset-right, 0px))); padding: 0; }
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: center; }
 @media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); } }
-.hero > .photo { position: relative; inset: auto; height: 420px; margin-left: calc(-1 * max(20px, env(safe-area-inset-left, 0px))); padding: 0; }
+.hero > .photo { position: relative; inset: auto; height: clamp(420px, 45vw, 640px); margin-left: calc(-1 * max(20px, 3vw, env(safe-area-inset-left, 0px))); padding: 0; }
 .hero > .photo::after { display: none; }
 .greet { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: start; border: 2.5px solid var(--ink); background: var(--bg); padding: 22px; transform: rotate(-1deg); }
 .greet-face { width: 72px; height: 72px; padding: 0; border: 2px solid var(--ink); }
@@ -163,7 +163,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 /* ---------- profile ---------- */
 .prof-top { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 36px; align-items: start; }
 @media (max-width: 700px) { .prof-top { grid-template-columns: minmax(0, 1fr); } }
-.portrait { width: 300px; height: 380px; max-width: 100%; margin-left: calc(-1 * max(20px, env(safe-area-inset-left, 0px))); }
+.portrait { width: 300px; height: 380px; max-width: 100%; margin-left: calc(-1 * max(20px, 3vw, env(safe-area-inset-left, 0px))); }
 @media (max-width: 700px) { .portrait { margin-left: 0; width: 100%; height: 320px; } }
 .prof-copy { display: flex; flex-direction: column; gap: 16px; max-width: 64ch; padding-top: 8px; }
 .prof-copy .big-h { font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
@@ -182,7 +182,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 .fill { height: 100%; background: var(--chart-a); width: 0; }
 .fill.bad { background: var(--red); }
 .fill.gold { background: var(--chart-b); }
-.maprow { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+.maprow { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 48px; align-items: start; }
 @media (max-width: 900px) { .maprow { grid-template-columns: minmax(0, 1fr); } }
 .mapwrap { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .map { position: relative; border: 2.5px solid var(--ink); background: var(--bg-3); aspect-ratio: 4 / 3; max-width: 100%; }
@@ -220,7 +220,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 /* ---------- place / decision ---------- */
 .place-head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; }
 @media (max-width: 760px) { .place-head { grid-template-columns: minmax(0, 1fr); } }
-.place-head .photo { position: relative; inset: auto; height: 400px; margin-left: calc(-1 * max(20px, env(safe-area-inset-left, 0px))); padding: 0; }
+.place-head .photo { position: relative; inset: auto; height: clamp(400px, 34vw, 560px); margin-left: calc(-1 * max(20px, 3vw, env(safe-area-inset-left, 0px))); padding: 0; }
 .place-head .photo::after { display: none; }
 .place-head .copy { position: relative; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .place-head h2 { display: inline-block; border: 2.5px solid var(--ink); padding: 12px 24px; background: var(--bg); font-size: clamp(1.3rem, 3vw, 2rem); transform: rotate(-2deg); transform-origin: left center; }
@@ -277,7 +277,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 .street.crowd .person svg { width: 44px; height: 82px; }
 .towers-bg { position: absolute; left: 0; right: 0; top: 0; height: 62%; pointer-events: none; opacity: 0.55; }
 .towers-bg svg { width: 100%; height: 100%; display: block; }
-.street.tall { min-height: 420px; padding-top: 24px; justify-content: center; gap: 40px; }
+.street.tall { min-height: clamp(420px, 36vw, 560px); padding-top: 24px; justify-content: center; gap: clamp(40px, 6vw, 120px); }
 .street.tall .person { flex: 0 0 240px; cursor: pointer; }
 .street.tall .person .bubble { width: 240px; bottom: 140px; }
 .street.tall .person .hintb { position: absolute; bottom: 140px; left: 50%; transform: translateX(-50%) rotate(1.5deg); background: var(--bg); color: var(--ink); border: 2px dashed var(--ink); padding: 6px 12px; font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; white-space: nowrap; }
@@ -318,7 +318,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 /* ---------- ad: a poster slammed onto a desk ---------- */
 #s-campaign { padding-left: 0; padding-right: 0; max-width: none; padding-block: 0 0; gap: 0; }
 .desk { background: #6B4A32; background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0 2px, transparent 2px 11px), repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 7px), linear-gradient(135deg, #7A563A, #5A3C27); padding: clamp(24px, 5vw, 72px) max(16px, env(safe-area-inset-left, 0px)) clamp(40px, 6vw, 96px); perspective: 1400px; overflow: hidden; }
-.poster { position: relative; max-width: 1040px; margin: 0 auto; background: var(--bg); padding: clamp(24px, 4vw, 56px); box-shadow: 0 30px 60px rgba(0,0,0,0.45), 0 2px 0 rgba(255,255,255,0.25) inset; transform-origin: 50% 40%; }
+.poster { position: relative; max-width: 1280px; margin: 0 auto; background: var(--bg); padding: clamp(24px, 4vw, 56px); box-shadow: 0 30px 60px rgba(0,0,0,0.45), 0 2px 0 rgba(255,255,255,0.25) inset; transform-origin: 50% 40%; }
 .poster::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 20% 10%, rgba(255,255,255,0.35), transparent 50%), radial-gradient(ellipse at 90% 90%, rgba(0,0,0,0.08), transparent 60%); mix-blend-mode: multiply; }
 .poster .pin { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F2C14E, #B8860B); box-shadow: 0 2px 4px rgba(0,0,0,0.45); z-index: 3; }
 .poster .pin-tl { top: 14px; left: 14px; } .poster .pin-tr { top: 14px; right: 14px; } .poster .pin-bl { bottom: 14px; left: 14px; } .poster .pin-br { bottom: 14px; right: 14px; }
@@ -330,7 +330,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 @media (prefers-reduced-motion: reduce) { .poster.slam, .desk.shake { animation: none; } }
 .dust { position: absolute; left: 50%; bottom: -10px; width: 10px; height: 10px; border-radius: 50%; background: rgba(230,220,200,0.7); pointer-events: none; animation: dust 0.8s ease-out 0.5s both; }
 @keyframes dust { from { opacity: 0.9; transform: translate(0,0) scale(1); } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(3); } }
-.cp-actions { position: relative; max-width: 1040px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-left, 0px)) 90px; }
+.cp-actions { position: relative; max-width: 1280px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-left, 0px)) 90px; }
 /* ---------- ad (inner) ---------- */
 .campaign { display: flex; flex-direction: column; gap: 44px; }
 .cp-inner { max-width: none; margin: 0; padding: 0; }
@@ -385,7 +385,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 .chart .bar:hover rect { opacity: 0.8; }
 .chartbox { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding-top: 6px; }
 .chartbox h4 { font-size: 0.8rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
-.chartbox .chart { max-width: 560px; }
+.chartbox .chart { max-width: 720px; }
 #profile-charts .chart { max-width: none; }
 .chartbox .key { font-size: 0.75rem; font-family: var(--mono); }
 .chartgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px 48px; }
@@ -488,8 +488,8 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
       <h3 class="sec-h">What the comparison shows</h3>
       <div class="prose">
         <p>On paper Don Valley West is one of the most comfortable wards in Toronto, with a median household income of $102,000 and more than half of adults holding a degree. Thorncliffe Park sits inside it at $55,246, with a low-income rate near 37%, three times the ward's. The ward average is produced by Leaside and the Bridle Path a few streets away; it says nothing about life on Thorncliffe Park Drive, and it is the reason this neighbourhood is easy to overlook.</p>
-        <p>The two places are also moving in opposite directions. Toronto's population pyramid is constrictive, widest at ages 25 to 34 with seniors now outnumbering children, while Thorncliffe Park's is expansive, with 27% children, 10% seniors and a median age of 32 against the city's 39. Both carry a dependency load, but Toronto's 45 dependents per hundred workers are mostly retirees and Thorncliffe Park's 59 are mostly children, which means the neighbourhood needs schools, childcare and youth space where the city at large needs seniors' services.</p>
-        <p>It is growing faster too, 9.8% in five years against 4.5%, almost entirely through immigration, and that growth is landing in buildings that are already full: 94% high-rise, 89% renting, 35% overcrowded against 14% city-wide. The people arriving are educated, with a degree rate close to Toronto's, yet unemployment runs at 12.7% against 8.2%, because foreign credentials go unrecognized. Put together, this is a young, skilled, fast-growing community held back by housing size and paperwork rather than by anything about the people themselves.</p>
+        <p>The two places are also moving in opposite directions. Toronto is ageing, with seniors now outnumbering children and a pyramid widest at ages 25 to 34; Thorncliffe Park is expansive, young at the base and narrow at the top. Both carry a dependency load, but the city's dependents are mostly retirees and this neighbourhood's are mostly children, which means it needs schools, childcare and youth space where Toronto at large needs seniors' services.</p>
+        <p>It is growing twice as fast as the city, almost entirely through immigration, and that growth is landing in towers that are already full. The people arriving are as educated as the rest of Toronto yet far more likely to be out of work, because foreign credentials go unrecognized. Put together, this is a young, skilled, fast-growing community held back by housing size and paperwork rather than by anything about the people themselves.</p>
       </div>
       <div class="row"><button class="btn main" type="button" data-go="map">Open the map</button></div>
     </section>
@@ -551,7 +551,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
             <div>
               <h3>Why move here</h3>
               <ul class="plain" style="font-family:var(--body);font-size:0.95rem">
-                <li><b>Location without the price.</b> Seven kilometres from downtown, next to the Don Valley trails, and a short bus to Line 2 today, with an Ontario Line stop on the way.</li>
+                <li><b>Location without the price.</b> Rents far below downtown, a short bus to Line 2 today, and the Don Valley trails at the back door.</li>
                 <li><b>Everything within a walk.</b> East York Town Centre, a Costco, a library, two schools and a 24-hour pharmacy sit inside or beside the loop.</li>
                 <li><b>Food from 30 countries.</b> Pakistani, Afghan, Filipino, Gujarati and Arab kitchens on Overlea and Thorncliffe Park Drive, at neighbourhood prices.</li>
                 <li><b>Green on three sides.</b> The Don Valley ravine wraps the neighbourhood: trails, Leaside Park and the river ten minutes from any tower.</li>
@@ -571,10 +571,10 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
             <div class="honest" id="biz-box">
 <h3>Open a business here</h3>
               <ul>
-                <li>21,108 people live within a 15-minute walk of Overlea Boulevard, and the population grew 9.8% in five years, twice Toronto's rate.</li>
+                <li>The population grew 9.8% in five years, twice Toronto's rate, and almost all of it lives within a 15-minute walk of Overlea Boulevard.</li>
                 <li>27% of residents are under 15: tutoring, childcare, sports and family food all have a built-in market.</li>
                 <li>71% of residents speak a language other than English or French at home. Serve one community well and the word travels.</li>
-                <li>Commercial rents are a fraction of downtown's, and a subway station is coming to the main street.</li>
+                <li>Commercial rents are a fraction of downtown's.</li>
               </ul>
               <p style="margin-top:10px">Thorncliffe Park is where Toronto's new arrivals land first. The neighbourhood that welcomes them will be the one that grows with them.</p>
             
@@ -1124,14 +1124,6 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     if (!Lc) return;
     var idx = LOCS.indexOf(Lc) + 1;
     root.appendChild(placeHead(Lc, "Place " + idx + " of " + LOCS.length));
-    var facts = el("ul", "plain rise");
-    Lc.facts.forEach(function (f) {
-      var li = el("li", "");
-      li.appendChild(el("b", "", f.big));
-      li.appendChild(document.createTextNode(" " + f.txt + (f.cmp ? " (" + f.cmp.replace(/\.$/, "") + ")" : "")));
-      facts.appendChild(li);
-    });
-    root.appendChild(facts);
     if (CHARTS[Lc.id]) { var cg = chartGrid(CHARTS[Lc.id]); cg.classList.add("rise"); cg.style.animationDelay = "0.35s"; root.appendChild(cg); }
     if (Lc.id === "school") {
       var pyNote = el("p", "rise"); pyNote.style.maxWidth = "72ch"; pyNote.style.lineHeight = "1.6";
@@ -1449,11 +1441,11 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     var syn = el("div", "doc");
     syn.appendChild(el("h3", "", "Reading your term"));
     var parts = [];
-    parts.push(got[0] ? "You put money into housing first, and in a neighbourhood where 35% of homes are overcrowded and 89% rent, that is the decision with the longest payoff: every other problem here is easier to solve for people who are not about to move away." : "You left housing to the market. With 35% of homes overcrowded and 89% of households renting, that is the pressure most likely to push young families out, so whatever else improved will serve fewer people than it could have.");
-    parts.push(got[1] ? "The credential hub went after the clearest mismatch in the data, a degree rate near Toronto's beside an unemployment rate four points higher, and raising incomes from $55,246 does more for affordability than any rent rule." : "Nothing was done about underemployment, so the degree rate and the unemployment rate stay out of line and household income stays around $55,000, which limits what every other improvement can achieve.");
+    parts.push(got[0] ? "You put money into housing first, which in a neighbourhood this crowded is the decision with the longest payoff: every other problem here is easier to solve for people who are not about to move away." : "You left housing to the market, which in a neighbourhood this crowded is the pressure most likely to push young families out, so whatever else improved will serve fewer people than it could have.");
+    parts.push(got[1] ? "The credential hub went after the clearest mismatch in the data, educated residents who cannot work in their field, and raising incomes does more for affordability than any rent rule." : "Nothing was done about underemployment, so educated residents stay out of their fields and incomes stay flat, which limits what every other improvement can achieve.");
     parts.push(got[4] ? "Protecting commercial rents at the station keeps the shops that make the neighbourhood worth visiting and keeps the value of the subway in local hands." : "With no rent protection around the station, the main beneficiaries of the subway will be whoever can afford the land after it opens.");
     parts.push((got[2] || got[3]) ? "The youth space and the bike lane are what Gen Z and Millennials notice first, somewhere to work after six and a safe ride to the station and the ravine; they cost little and change how the place feels day to day." : "The two cheapest items, youth space and bike lanes, went unfunded, and they are the ones young residents would have felt first.");
-    parts.push("Thorncliffe Park already has what most Toronto neighbourhoods are trying to build: density, transit demand, a young population and a seven-kilometre trip downtown. The decisions that matter are the ones that let the people who created that value stay to enjoy it.");
+    parts.push("Thorncliffe Park already has what most Toronto neighbourhoods are trying to build: density, transit demand and a young population. The decisions that matter are the ones that let the people who created that value stay to enjoy it.");
     var pr = el("div", "prose"); parts.forEach(function (t) { pr.appendChild(el("p", "", t)); }); syn.appendChild(pr);
     root.appendChild(syn);
     var card = el("div", "card");
@@ -1577,7 +1569,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
   /* ============ INTRO: the councillor talks you in (scripted for the game) ============ */
   var GREET = [
     "Welcome to Thorncliffe Park. I'm the councillor for Ward 15, Don Valley West, and this is the youngest corner of my ward.",
-    "21,108 people live in these towers. The median age is 32. Almost nine in ten households rent, and a third of the homes are overcrowded.",
+    "Twenty-one thousand people live in these towers, most of them renting, many of them raising kids in apartments built for couples.",
     "For the next four years you sit in my chair. Five places need help, there is one $30M fund, and when it runs out, your term is up. The people who live here will tell you what changed.",
     "Ready? Start with my profile and the briefing, then open the map."
   ];
@@ -1685,7 +1677,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     else start((hot && hot.data && hot.data.m) ? hot.data : load());
   }
   try { if (/[?&]reset\b/.test(location.search)) { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(EDIT_KEY); localEdits = {}; history.replaceState(null, "", location.pathname + location.hash); } } catch (e) {}
-  var BUILD = "2026-12-01d";
+  var BUILD = "2026-12-01f";
   window.addEventListener("error", function (e) { try { (window.__errs = window.__errs || []).push(String(e.message || e)); } catch (x) {} });
   function selfHeal() {
     var ad = document.querySelector("#s-campaign .campaign"); if (!ad) return;
