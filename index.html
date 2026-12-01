@@ -356,13 +356,16 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 .asks li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 0.95rem; }
 .asks li::before { counter-increment: ask; content: "✱"; font-family: var(--mono); font-size: 1.5rem; line-height: 1; }
 .asks li .tag { margin-left: 6px; vertical-align: middle; }
-.honest { border: 2.5px solid var(--ink); padding: 24px; transform: rotate(1deg); }
+.honest { border: 2.5px solid var(--ink); padding: 28px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.honest h3 { margin: 0 0 6px 6px; }
 .honest ul { gap: 10px; font-size: 0.95rem; }
 .honest p { font-family: var(--mono); font-size: 0.85rem; }
 .closing { text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; }
 .closing .tape { font-size: clamp(1rem, 2.8vw, 1.6rem); }
 .closing p { font-size: 0.9rem; color: var(--ink-2); max-width: 64ch; }
-#ad-chart { max-width: 680px; }
+.ad-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (max-width: 820px) { .ad-pair { grid-template-columns: minmax(0, 1fr); } }
+#ad-chart .chartbox .chart { max-width: none; }
 
 /* ---------- charts ---------- */
 .chart { width: 100%; max-width: 100%; height: auto; display: block; font-family: var(--mono); }
@@ -549,8 +552,10 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
                 <div class="tl"><span class="when">In 10+ years</span><span>Family-sized homes around the station and jobs in a neighbourhood that is growing faster than Toronto. Get in before the prices catch up.</span></div>
               </div>
             </div>
-            <div class="honest">
-              <h3>Open a business here</h3>
+          </div>
+          <div class="ad-pair">
+            <div class="honest" id="biz-box">
+<h3>Open a business here</h3>
               <ul>
                 <li>21,108 people live within a 15-minute walk of Overlea Boulevard, and the population grew 9.8% in five years, twice Toronto's rate.</li>
                 <li>27% of residents are under 15: tutoring, childcare, sports and family food all have a built-in market.</li>
@@ -558,9 +563,10 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
                 <li>Commercial rents are a fraction of downtown's, and a subway station is coming to the main street.</li>
               </ul>
               <p style="margin-top:10px">Thorncliffe Park is where Toronto's new arrivals land first. The neighbourhood that welcomes them will be the one that grows with them.</p>
+            
             </div>
+            <div id="ad-chart"></div>
           </div>
-          <div id="ad-chart"></div>
           <div class="closing">
             <span class="tape">Move in before everyone else does.</span>
           </div>
