@@ -583,6 +583,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
           </div>
           <div class="closing">
             <span class="tape">Move in before everyone else does.</span>
+            <p class="caption" style="font-size:0.7rem;opacity:0.6">Patrick Wang, HSB4U</p>
           </div>
         </div></div>
       </div>
@@ -988,7 +989,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     Array.prototype.forEach.call(s.querySelectorAll(".rise"), function (n) { n.style.animation = "none"; void n.offsetWidth; n.style.animation = ""; });
     if (view === "map") mountMainMap();
     if (view === "intro") greetStart();
-    if (view === "ad") slamPoster();
+    if (view === "ad") { slamPoster(); setTimeout(selfHeal, 300); }
     if (view === "street") animateStreet();
     if (view === "result") animateResult();
     if (view === "end") animateEnd();
@@ -1674,6 +1675,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     current = null; paintBudget(false); initPhotos(); markStatic();
     Array.prototype.forEach.call(document.querySelectorAll("[data-empty]"), function (n) { if (n.children.length) n.removeAttribute("data-empty"); });
     go(VIEWS.indexOf(state.view) !== -1 ? state.view : "intro");
+    debugPanel();
   }
   window.addEventListener("hashchange", function () { var h = (location.hash || "").replace("#", ""); if (HASHABLE.indexOf(h) !== -1 && h !== current) go(h); });
   function boot() {
@@ -1683,6 +1685,26 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     else start((hot && hot.data && hot.data.m) ? hot.data : load());
   }
   try { if (/[?&]reset\b/.test(location.search)) { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(EDIT_KEY); localEdits = {}; history.replaceState(null, "", location.pathname + location.hash); } } catch (e) {}
+  var BUILD = "2026-12-01c";
+  window.addEventListener("error", function (e) { try { (window.__errs = window.__errs || []).push(String(e.message || e)); } catch (x) {} });
+  function selfHeal() {
+    var ad = document.querySelector("#s-ad .ad"); if (!ad) return;
+    if (ad.getBoundingClientRect().height < 200) {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-empty]"), function (n) { n.removeAttribute("data-empty"); });
+      localEdits = {}; try { localStorage.removeItem(EDIT_KEY); } catch (e) {}
+      Array.prototype.forEach.call(document.querySelectorAll("[data-o]"), function (n) { if (n.textContent !== n.getAttribute("data-o") && !n.children.length && !fileEdits[n.getAttribute("data-o")]) n.textContent = n.getAttribute("data-o"); });
+    }
+  }
+  function debugPanel() {
+    if (!/[?&]debug\b/.test(location.search)) return;
+    var d = el("pre", ""); d.style.cssText = "position:fixed;left:8px;top:8px;z-index:5000;background:#fff;color:#000;font:12px/1.4 monospace;padding:10px;max-width:90vw;max-height:60vh;overflow:auto;border:2px solid #000;white-space:pre-wrap";
+    function paint() {
+      var ad = document.querySelector("#s-ad .ad");
+      var empties = Array.prototype.map.call(document.querySelectorAll("[data-empty]"), function (n) { return n.tagName + "." + n.className + " kids=" + n.children.length + " <" + (n.getAttribute("data-o") || "").slice(0, 60) + ">"; });
+      d.textContent = "build " + BUILD + "\nview " + current + "\nad height " + (ad ? Math.round(ad.getBoundingClientRect().height) : "n/a") + "\nad display " + (ad ? getComputedStyle(ad).display : "") + "\nleaflet " + (window.L ? "ok" : "MISSING") + "\nfileEdits " + Object.keys(fileEdits).length + "\nlocalEdits " + JSON.stringify(localEdits).slice(0, 300) + "\nempties " + empties.length + "\n" + empties.join("\n") + "\nerrors " + JSON.stringify(window.__errs || []);
+    }
+    paint(); setInterval(paint, 1000); document.body.appendChild(d);
+  }
   var booted = false;
   function bootOnce() { if (booted) return; booted = true; boot(); }
   try {
