@@ -382,7 +382,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 #profile-charts .chart { max-width: none; }
 .chartbox .key { font-size: 0.75rem; font-family: var(--mono); }
 .chartgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px 48px; }
-#profile-charts .chartgrid { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; }
+#profile-charts .chartgrid { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
 .key { display: flex; gap: 14px; flex-wrap: wrap; color: var(--ink-2); }
 .key span { display: inline-flex; align-items: center; gap: 6px; }
 .key i { width: 11px; height: 11px; display: inline-block; border: 1px solid var(--ink); }
@@ -809,7 +809,6 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
              { title: "Who commutes by transit", unit: "%", max: 50, series: ["Thorncliffe Park (2016)", "Toronto (2021)"], rows: [["Commute by public transit", 45.3, 26]] }]
   };
   var PROFILE_CHARTS = [
-    { title: "Median household income", unit: "$", max: 110000, series: ["Thorncliffe Park (2015)", "Ward 15 (2020)", "Toronto (2020)"], rows: [["Median household income", 55246, 102000, 84000]] },
     { title: "Neighbourhood, ward and city", unit: "%", max: 100, series: ["Thorncliffe Park (2016)", "Ward 15 (2021)", "Toronto (2021)"], rows: [["Renters", 89, 48, 48], ["Bachelor's or higher", 41.1, 55.2, 41.1], ["Low-income rate", 37, 12.6, 13.2], ["Immigrants", 62.5, 41.0, 46.6]] }
   ];
   var AD_CHART = { title: "A young neighbourhood", unit: "%", max: 50, series: ["Thorncliffe Park (2016)", "Toronto (2016)"], rows: [["Children under 15", 27, 15], ["Age 15 to 24", 12, 12], ["Age 25 to 54", 43, 45], ["Age 65 and over", 10, 16]] };
