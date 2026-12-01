@@ -439,7 +439,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
           </div>
         </div>
       </div>
-      <div class="jump"><button type="button" data-go="profile">Your profile</button><button type="button" data-go="map">The map</button><button type="button" data-go="ad">The ad</button></div>
+      <div class="jump"><button type="button" data-go="profile">Your profile</button><button type="button" data-go="map">The map</button><button type="button" data-go="ad">The ad</button><button type="button" id="restart-intro" hidden>Start over</button></div>
     </section>
 
     <!-- 2. Profile -->
@@ -501,7 +501,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
           <p id="progress" style="font-weight:600">$30M in the fund</p>
           <div class="places" id="places"></div>
           <div class="row" id="endrow"></div>
-          <div class="row"><button class="btn line" type="button" data-go="ad">See the campaign ad</button></div>
+          <div class="row"><button class="btn line" type="button" data-go="ad">See the campaign ad</button><button class="btn line" type="button" id="restart-map" hidden>Start over</button></div>
         </div>
       </div>
     </section>
@@ -577,7 +577,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
         </div></div>
       </div>
       </div></div>
-      <div class="ad-actions row"><button class="btn line" type="button" data-go="map">Back to the game</button><button class="btn main" type="button" data-go="intro">Back to the start</button></div>
+      <div class="ad-actions row"><button class="btn line" type="button" data-go="map">Back to the game</button><button class="btn main" type="button" id="restart-ad">Play again</button></div>
     </section>
 
   </main>
@@ -982,7 +982,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     VIEWS.forEach(function (v) { $("s-" + v).hidden = v !== view; });
     current = view;
     try { window.scrollTo(0, 0); } catch (e) {}
-    paintBudget(false);
+    paintBudget(false); paintRestart();
     try { if (HASHABLE.indexOf(view) !== -1 && location.hash !== "#" + view) history.replaceState(null, "", "#" + view); } catch (e) {}
     var s = $("s-" + view);
     Array.prototype.forEach.call(s.querySelectorAll(".rise"), function (n) { n.style.animation = "none"; void n.offsetWidth; n.style.animation = ""; });
@@ -1584,7 +1584,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     });
     $("greet-skip").addEventListener("click", function () { SFX.click(); greetFinish(); });
   }
-  function greetStart() { if (!$("greet-text") || greetDone) return; greetI = 0; setTimeout(function () { greetShow(0); }, reduce ? 0 : 500); }
+  function greetStart() { if (!$("greet-text")) return; if (greetDone) { $("greet-row").hidden = true; $("intro-actions").hidden = false; return; } $("greet-row").hidden = false; $("intro-actions").hidden = true; greetI = 0; setTimeout(function () { greetShow(0); }, reduce ? 0 : 500); }
 
   /* ============ EDIT MODE: click any text to change it ============ */
   var EDIT_KEY = "thorncliffe-edits";
@@ -1643,6 +1643,10 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     function fallback() { var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.left = "-9999px"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (e2) { window.prompt("Copy this text:", txt); } ta.remove(); }
   });
   function afterBuild() { if (editing) setEditable(true); }
+
+  function restart() { SFX.click(); state = fresh(); greetDone = false; greetI = 0; save(); if (mainOverlays) { mainOverlays.remove(); mainOverlays = null; } go("intro"); }
+  ["restart-map", "restart-intro", "restart-ad"].forEach(function (id) { var b = $(id); if (b) b.addEventListener("click", restart); });
+  function paintRestart() { var any = doneCount() > 0; ["restart-map", "restart-intro"].forEach(function (id) { var b = $(id); if (b) b.hidden = !any; }); }
 
   /* ============ BOOT ============ */
   function start(saved) {
