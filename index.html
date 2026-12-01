@@ -169,8 +169,8 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 .prof-copy .lede { font-family: var(--mono); font-size: 0.95rem; font-weight: 700; }
 .prof-copy ul { gap: 10px; font-family: var(--mono); font-size: 0.88rem; }
 .prof-copy p b { font-family: var(--mono); text-transform: uppercase; font-size: 0.8rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
-.prof-cmp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
-@media (max-width: 860px) { .prof-cmp { grid-template-columns: minmax(0, 1fr); } }
+.prof-cmp { display: flex; flex-direction: column; gap: 36px; }
+.prof-cmp .tablewrap { max-width: 640px; }
 
 /* ---------- map ---------- */
 .meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 48px; }
@@ -382,7 +382,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 #profile-charts .chart { max-width: none; }
 .chartbox .key { font-size: 0.75rem; font-family: var(--mono); }
 .chartgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px 48px; }
-#profile-charts .chartgrid { grid-template-columns: minmax(0, 1fr); }
+#profile-charts .chartgrid { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; }
 .key { display: flex; gap: 14px; flex-wrap: wrap; color: var(--ink-2); }
 .key span { display: inline-flex; align-items: center; gap: 6px; }
 .key i { width: 11px; height: 11px; display: inline-block; border: 1px solid var(--ink); }
@@ -801,7 +801,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
            { title: "Median household income", unit: "$", max: 70000, series: ["Thorncliffe Park (2015)", "Toronto (2015)"], rows: [["Median household income", 55246, 65829]] }],
     station: [{ title: "Getting to work", unit: "%", max: 50, series: ["Thorncliffe Park (2016)", "Toronto (2021)"], rows: [["Commute by public transit", 45.3, 26]] },
               { title: "Walk Score ratings, out of 100", unit: "", max: 100, series: ["Thorncliffe Park"], rows: [["Walk Score", 83], ["Transit Score", 67], ["Bike Score", 62]] }],
-    centre: [{ title: "Skilled but underemployed", unit: "%", max: 70, series: ["Thorncliffe Park (2016)", "Toronto (2016)"], rows: [["Bachelor's degree or higher", 41.1, 44.1], ["Unemployment rate", 12.7, 8.2], ["Labour force participation", 55.7, 64.7]] },
+    centre: [{ title: "Skilled but underemployed", unit: "%", max: 70, series: ["Thorncliffe Park (2016)", "Toronto (2016)"], rows: [["Bachelor's or higher", 41.1, 44.1], ["Unemployment rate", 12.7, 8.2], ["Labour force participation", 55.7, 64.7]] },
              { title: "Where people were born", unit: "%", max: 70, series: ["Thorncliffe-Flemingdon (2021)", "Toronto (2021)"], rows: [["Immigrants", 62.5, 46.6]] }],
     school: [{ title: "Age structure, share of population", unit: "%", max: 50, series: ["Thorncliffe Park (2016)", "Toronto (2016)"], rows: [["0 to 14", 27, 15], ["15 to 24", 12, 12], ["25 to 54", 43, 45], ["55 to 64", 8, 12], ["65 and over", 10, 16]] },
              { title: "Language and dependency", unit: "", max: 100, series: ["Thorncliffe Park (2016)", "Toronto"], rows: [["Non-official mother tongue, %", 71, 58], ["Dependents per 100 working-age people", 59, 45]] }],
@@ -810,7 +810,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
   };
   var PROFILE_CHARTS = [
     { title: "Median household income", unit: "$", max: 110000, series: ["Thorncliffe Park (2015)", "Ward 15 (2020)", "Toronto (2020)"], rows: [["Median household income", 55246, 102000, 84000]] },
-    { title: "Neighbourhood, ward and city", unit: "%", max: 100, series: ["Thorncliffe Park (2016)", "Ward 15 (2021)", "Toronto (2021)"], rows: [["Renters", 89, 48, 48], ["Bachelor's degree or higher", 41.1, 55.2, 41.1], ["Low-income rate", 37, 12.6, 13.2], ["Immigrants", 62.5, 41.0, 46.6]] }
+    { title: "Neighbourhood, ward and city", unit: "%", max: 100, series: ["Thorncliffe Park (2016)", "Ward 15 (2021)", "Toronto (2021)"], rows: [["Renters", 89, 48, 48], ["Bachelor's or higher", 41.1, 55.2, 41.1], ["Low-income rate", 37, 12.6, 13.2], ["Immigrants", 62.5, 41.0, 46.6]] }
   ];
   var AD_CHART = { title: "A young neighbourhood", unit: "%", max: 50, series: ["Thorncliffe Park (2016)", "Toronto (2016)"], rows: [["Children under 15", 27, 15], ["Age 15 to 24", 12, 12], ["Age 25 to 54", 43, 45], ["Age 65 and over", 10, 16]] };
   var MORE_CHARTS = [
@@ -1487,7 +1487,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
     box.appendChild(el("h4", "", cfg.title));
     var cls = ["a", "b", "c"];
     if (cfg.series.length > 1) { var key = el("div", "key"); cfg.series.forEach(function (nm, i) { var k = el("span", ""); var sw = el("i", ""); sw.style.background = "var(--chart-" + cls[i] + ")"; k.appendChild(sw); k.appendChild(document.createTextNode(nm)); key.appendChild(k); }); box.appendChild(key); }
-    var n = cfg.series.length, bh = 14, gap = 3, rowH = n * (bh + gap) + 20, left = 170, W = 520, bw = W - left - 80, top = 6;
+    var n = cfg.series.length, bh = 14, gap = 3, rowH = n * (bh + gap) + 20, left = 190, W = 560, bw = W - left - 90, top = 6;
     var H = top + cfg.rows.length * rowH + 4;
     var svg = svgEl("svg", { class: "chart", viewBox: "0 0 " + W + " " + H, role: "img" });
     var desc = cfg.title + ". " + cfg.rows.map(function (r) { return r[0] + ": " + r.slice(1).map(function (v, i) { return cfg.series[i] + " " + fmt(v, cfg.unit); }).join(", "); }).join(". ");
@@ -1497,7 +1497,7 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
       var y0 = top + ri * rowH;
       var g = svgEl("g", { class: "bar" });
       g.appendChild(svgEl("title", {}, r[0] + ": " + r.slice(1).map(function (v, i) { return cfg.series[i] + " " + fmt(v, cfg.unit); }).join(", ")));
-      var lab = r[0]; if (lab.length > 30) lab = lab.slice(0, 29) + "…";
+      var lab = r[0]; if (lab.length > 26) lab = lab.slice(0, 25) + "…";
       g.appendChild(svgEl("text", { x: left - 10, y: y0 + 11, "text-anchor": "end", style: "font-weight:600" }, lab));
       r.slice(1).forEach(function (v, i) {
         var y = y0 + 16 + i * (bh + gap), w = Math.max(2, v / cfg.max * bw);
